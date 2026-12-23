@@ -1,0 +1,129 @@
+# Compilado 1 · hilo propio: una tarde de lluvia, Pampa saca su álbum. Termina de noche, para dormir.
+id: comp01
+titulo: El álbum de Pampa
+semilla: 101
+pausa_base: .5
+vel_base: .93
+escenas:
+- {tipo: titulo, fondo: pradera, hora: atardecer}
+
+- fondo: casa
+  hora: gris
+  musica: calma
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: 20, z: 1.05, lluvia: 1}
+    pampa: {x: 0, y: 360, cara: feliz}
+    tilo: {x: -400, y: 370, cara: triste, gesto: panza}
+    chispa: {x: 400, y: 150, cara: normal}
+    album: {x: 0, y: 500, op: 0, frente: 1}
+    farolito: {x: 82, y: 420, s: .9, op: 0, frente: 1, capa: 2}
+  pasos:
+  - {de: tilo, di: "Llueve, llueve, y sigue lloviendo. ¿Qué hacemos?", antes: .4, set: {mundo: {z: 1.15, cy: 40, dur: 3}}}
+  - {de: pampa, di: "Tengo una sorpresa. ¡Mi álbum de recuerdos!", sfx: pop, set: {album: {op: 1, dur: .3}, pampa: {gesto: explicar, cara: risa}, tilo: {cara: sorpresa, gesto: reposo}, mundo: {cx: 0, cy: 80, z: 1.3, dur: .9}}}
+  - {de: chispa, di: "¡Yo salgo en ese álbum!", set: {chispa: {cara: risa, gesto: festejo}, pampa: {gesto: reposo}}}
+  - {de: pampa, di: "Cada dibujo guarda una historia. A ver este. ¿Qué es?", sfx: pop, set: {farolito: {op: 1, dur: .3}, chispa: {gesto: reposo}, mundo: {cx: 30, cy: 130, z: 1.6, dur: 1}}}
+  - {adivina: 3.6}
+  - {de: chispa, di: "¡Un farol! Esa noche, mi luz se apagó.", set: {chispa: {cara: sorpresa}, mundo: {cx: 0, cy: 60, z: 1.25, dur: .8}}}
+  - {de: tilo, di: "¡Cuéntala, cuéntala!", set: {tilo: {gesto: festejo, cara: risa}}, pausa: .6}
+
+- {episodio: ep01}
+
+- fondo: casa
+  hora: gris
+  musica: calma
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: 60, z: 1.25, lluvia: 1}
+    pampa: {x: 0, y: 360, cara: feliz}
+    tilo: {x: -330, y: 370, cara: feliz}
+    chispa: {x: 340, y: 150, cara: calma}
+    album: {x: 0, y: 500, frente: 1}
+    nube: {x: 84, y: 402, s: .26, op: 0, frente: 1, capa: 2}
+  pasos:
+  - {de: chispa, di: "Todavía huelo la flor cuando me pongo nerviosa. ¿Hacemos una respiración, antes de seguir?", antes: .4, set: {chispa: {gesto: explicar}}}
+  - {respirar: 1, inhala: "Huelo la flor.", exhala: "Y soplo."}
+  - {de: tilo, di: "Ahora elijo yo. ¡El dibujo de la nube!", sfx: pop, set: {nube: {op: 1, dur: .3}, tilo: {gesto: senalar, cara: risa}, pampa: {cara: sorpresa, gesto: reposo}, chispa: {gesto: reposo, cara: feliz}}}
+  - {de: pampa, di: "Uy. Ese día me enojé muchísimo.", set: {pampa: {cara: nervios}, tilo: {gesto: reposo}}}
+  - {de: tilo, di: "Y estornudé una nube entera.", set: {tilo: {cara: risa}, pampa: {cara: risa}}, pausa: .6}
+
+- {episodio: ep02}
+
+- fondo: casa
+  hora: atardecer
+  musica: calma
+  inicio:
+    mundo: {cx: 0, cy: 60, z: 1.25}
+    pampa: {x: 0, y: 360, cara: feliz}
+    tilo: {x: -330, y: 370, cara: feliz}
+    chispa: {x: 340, y: 150, cara: feliz}
+    album: {x: 0, y: 500, frente: 1}
+    maceta: {x: 84, y: 420, s: .8, op: 0, frente: 1, capa: 2}
+    brote: {x: 84, y: 372, s: .7, op: 0, frente: 1, capa: 3}
+  pasos:
+  - {de: chispa, di: "¡Miren la ventana! Ya no llueve.", antes: .4, set: {chispa: {gesto: senalar_izq}, tilo: {cara: sorpresa}}}
+  - {de: tilo, di: "¿Y ahora qué dibujo sigue? ¿Y ahora? ¿Y ahora?", set: {tilo: {gesto: festejo, cara: risa}, chispa: {gesto: reposo}}}
+  - {de: pampa, di: "Justo ese. El día en que Tilo aprendió a esperar.", sfx: pop, set: {maceta: {op: 1, dur: .3}, brote: {op: 1, dur: .3}, pampa: {gesto: explicar, cara: risa}, tilo: {cara: sorpresa, gesto: reposo}}}
+  - {de: tilo, di: "Bueno. Un poquito.", set: {tilo: {cara: calma, gesto: panza}}}
+  - {de: chispa, di: "¿Te acuerdas del canto? Si te lo sabes, cántalo fuerte.", set: {chispa: {cara: risa, gesto: explicar}}, pausa: .7}
+
+- {episodio: ep03}
+
+- fondo: casa
+  hora: noche
+  musica: calma
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: 60, z: 1.25}
+    pampa: {x: 0, y: 360, cara: calma}
+    tilo: {x: -330, y: 370, cara: feliz}
+    chispa: {x: 340, y: 150, cara: calma, luz: .8}
+    album: {x: 0, y: 500, frente: 1}
+    oso: {x: 84, y: 430, s: .8, op: 0, frente: 1, capa: 2}
+  pasos:
+  - {de: pampa, di: "Se hizo de noche. Queda un solo dibujo.", antes: .4, set: {pampa: {gesto: explicar}}}
+  - {de: tilo, di: "¡Es el Señor Migas! ¡Mi oso!", sfx: pop, set: {oso: {op: 1, dur: .3}, tilo: {cara: risa, gesto: festejo}, pampa: {gesto: reposo, cara: feliz}}}
+  - {de: chispa, di: "Esa noche tuvimos miedo de algo muy, muy grande.", set: {chispa: {cara: nervios}, tilo: {gesto: reposo}}}
+  - {de: tilo, di: "Y resultó ser algo muy, muy chiquito. Pónganse cómodos. Es la última.", set: {tilo: {cara: calma}, chispa: {cara: calma}}, pausa: .8}
+
+- {episodio: ep04}
+
+- fondo: casa
+  hora: noche
+  musica: magica
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: 40, z: 1.2}
+    carpa: {x: 0, y: 385, s: 1.12}
+    pampa: {x: 0, y: 375, cara: calma, s: .92}
+    tilo: {x: -280, y: 385, cara: calma, s: .92}
+    chispa: {x: 290, y: 190, cara: calma, s: .95, luz: .4}
+    album: {x: 40, y: 500, s: .8, frente: 1}
+  pasos:
+  - {de: pampa, di: "Y todavía hay páginas vacías.", antes: .5}
+  - {de: tilo, di: "¿Qué vamos a dibujar mañana?", set: {tilo: {gesto: explicar}}}
+  - {de: chispa, di: "Eso no lo sabe nadie. Es lo más lindo de una página vacía.", set: {tilo: {gesto: reposo}}, pausa: .8}
+  - {de: narrador, di: "Y tú, si tuvieras un álbum, ¿qué dibujarías de hoy? Cuéntaselo a alguien. O mejor, dibújalo.", set: {mundo: {cy: 10, z: 1.05, dur: 7}}, pausa: 1.0}
+
+- {tipo: final, fondo: arbol, hora: noche, texto: "¡Buenas noches!"}
+
+miniatura:
+  fondo: arbol
+  hora: noche
+  luces: 7
+  texto: "4 cuentos"
+  tx: 960
+  ty: 190
+  personajes:
+    tilo: {x: -540, y: 490, s: 1.4, cara: risa, gesto: festejo}
+    pampa: {x: 20, y: 500, s: 1.4, cara: risa, gesto: festejo}
+    chispa: {x: 570, y: 400, s: 1.45, cara: risa, gesto: festejo}
+
+youtube:
+  titulo: "4 cuentos para entender las emociones 📖 El álbum de Pampa | El Valle de Tilo"
+  etiquetas: [cuentos infantiles, cuentos largos para niños, cuentos para dormir, emociones para niños, dibujos animados en español, preescolar, El Valle de Tilo]
+  descripcion: |
+    Afuera llueve, y Pampa saca su álbum de recuerdos. Cuatro cuentos completos, unidos por una historia nueva: los nervios, la frustración, la paciencia y el miedo a la oscuridad.
+
+    Edad sugerida: 3 a 6 años. El final es tranquilo, para verlo antes de dormir.
+    Personajes, historia, animación y música originales. Voces generadas con Kokoro-82M (Apache 2.0).

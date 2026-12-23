@@ -1,0 +1,188 @@
+# Episodio 5 · cooperar: cada uno sabe algo distinto. Participación: contar tablas, elegir, tirar juntos de la cuerda con palabras, cruzar en silencio.
+id: ep05
+titulo: Un puente para tres
+semilla: 83
+pausa_base: .5
+vel_base: .93
+escenas:
+- {tipo: titulo, fondo: pradera, hora: dia}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0}
+    tilo: {x: -420, y: 360, cara: feliz}
+    pampa: {x: -90, y: 360, cara: feliz}
+    chispa: {x: 260, y: 90, cara: feliz}
+    cartel: {x: 520, y: 380}
+  pasos:
+  - {de: narrador, di: "Del otro lado del valle crece el manzano más dulce de todos. Y hoy, las manzanas estaban listas.", antes: .3, set: {mundo: {z: 1.12, cy: 20, dur: 6}}}
+  - {de: pampa, di: "El cartel dice: manzanas, por allá. Son cien pasitos.", set: {pampa: {gesto: senalar}, mundo: {cx: 200, cy: 20, dur: 1.2}}}
+  - {de: tilo, di: "¡Yo llego primero! ¡Porque yo soy el más rápido!", set: {tilo: {gesto: festejo, cara: risa, salto: 1}, pampa: {gesto: reposo}, mundo: {cx: -150, cy: 40, z: 1.3, dur: .9}}}
+  - {de: chispa, di: "¡No! ¡Yo primero! ¡Porque yo vuelo!", set: {tilo: {salto: 0, gesto: reposo, cara: sorpresa}, chispa: {gesto: festejo, cara: risa}, mundo: {cx: 160, cy: 0, z: 1.3, dur: .8}}}
+  - {de: pampa, di: "Yo voy tercera. Pero voy con bocadillos.", set: {chispa: {gesto: reposo}, pampa: {gesto: explicar, cara: feliz}, mundo: {cx: -60, cy: 50, z: 1.4, dur: .8}}}
+  - {espera: 1.8, sfx: pasos, set: {tilo: {x: 1200, salto: .8, dur: 1.9}, chispa: {x: 1300, dur: 1.3}, mundo: {cx: 100, cy: 0, z: 1.05, dur: 1}}}
+  - {de: pampa, di: "Espérenme. Los bocadillos pesan.", set: {pampa: {x: 1150, dur: 5, gesto: panza}}, pausa: .9}
+
+- fondo: pradera
+  hora: dia
+  musica: duda
+  inicio:
+    mundo: {cx: 0, cy: 20, z: 1.0}
+    arroyo: {x: 90, y: 380}
+    barco: {x: 70, y: 450, s: .7, op: 0, capa: 1}
+    manzano: {x: 620, y: 350, s: 1.05}
+    tilo: {x: -900, y: 370, cara: feliz}
+    pampa: {x: -1200, y: 370, cara: feliz}
+    chispa: {x: -760, y: 110, cara: feliz}
+  pasos:
+  - {espera: 1.4, sfx: pasos, set: {tilo: {x: -230, dur: 1.2, salto: .7}, chispa: {x: -60, y: -130, dur: 1}}}
+  - {de: tilo, di: "¡Frenen! ¡Hay un arroyo en el medio del camino!", sfx: boing, set: {tilo: {salto: 0, cara: sorpresa, gesto: festejo}, mundo: {z: 1.12, cy: 40, dur: .7}}}
+  - {de: chispa, di: "¡Miren, el manzano está ahí nomás!", set: {chispa: {gesto: senalar}, tilo: {gesto: reposo}, mundo: {cx: 260, cy: 0, z: 1.1, dur: 1}}}
+  - {de: tilo, di: "Yo lo paso de un salto. Tomo impulso. ¡Y allá voy!", set: {tilo: {x: -390, dur: .9, cara: feliz, gesto: explicar}, chispa: {gesto: reposo}, mundo: {cx: -60, cy: 50, z: 1.15, dur: .8}}}
+  - {espera: 1.5, sfx: fiu, set: {tilo: {x: -20, salto: 1.6, dur: 1, gesto: festejo}}}
+  - {de: tilo, di: "¡Brrr! ¡Está fresquita!", sfx: pisoton, set: {tilo: {salto: 0, y: 430, x: 10, cara: mareo, temblor: 1, dur: .2}, chispa: {cara: risa}}, pausa: .4}
+  - {de: tilo, di: "¡Ya sé! ¡El Capitán Hojita me puede llevar!", set: {barco: {op: 1, dur: .3}, tilo: {temblor: 0, x: -260, y: 370, dur: .9, cara: feliz, gesto: festejo}, chispa: {cara: sorpresa}}}
+  - {de: chispa, di: "Tilo, en ese barco solo entra tu dedo gordo.", set: {chispa: {cara: risa}, mundo: {cx: 0, cy: 60, z: 1.35, dur: .8}}}
+  - {de: tilo, di: "Es un dedo muy valiente.", set: {tilo: {cara: normal, gesto: explicar}}, pausa: .8}
+  - {de: chispa, di: "Yo voy volando. ¡Llegué! Pero, uy. Las manzanas pesan mucho para mí.", set: {barco: {op: 0, dur: .4}, tilo: {cara: triste, gesto: reposo}, chispa: {x: 470, y: 60, dur: 1.2, cara: feliz}, mundo: {cx: 240, cy: 0, z: 1.1, dur: 1}}}
+  - {de: chispa, di: "Y aquí, sola, no es tan divertido.", set: {chispa: {cara: triste, gesto: panza}, mundo: {cx: 430, cy: 10, z: 1.5, dur: 1}}, pausa: .7}
+  - {de: pampa, di: "¡Llegué! ¿Me perdí de algo?", sfx: pop, set: {pampa: {x: -500, dur: 1.2, cara: feliz}, mundo: {cx: -200, cy: 40, z: 1.15, dur: 1}, tilo: {x: -210}}}
+  - {de: tilo, di: "Yo no puedo saltarlo. Chispa no puede cargar. No hay manzanas para nadie.", set: {tilo: {cara: triste, gesto: explicar}, chispa: {x: 60, y: 80, dur: 1.2, gesto: reposo}}}
+  - {de: pampa, di: "Ninguno puede solo. Mmm. ¿Y los tres juntos?", set: {pampa: {gesto: pensar, cara: pensar}, tilo: {cara: sorpresa, gesto: reposo}}, pausa: .8}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: -120, cy: 30, z: 1.1}
+    arroyo: {x: 290, y: 380}
+    tilo: {x: -470, y: 370, cara: feliz}
+    pampa: {x: -110, y: 370, cara: feliz, gesto: explicar}
+    chispa: {x: 210, y: 60, cara: feliz}
+    tabla: {x: -300, y: 500, op: 0, frente: 1}
+    tabla2: {x: -286, y: 474, op: 0, frente: 1}
+    tabla3: {x: -308, y: 448, op: 0, frente: 1}
+  pasos:
+  - {de: pampa, di: "Juguemos a las preguntas. ¿Qué sabe hacer cada uno?", antes: .3}
+  - {de: tilo, di: "¡Yo tengo mucha fuerza!", set: {tilo: {gesto: festejo, cara: risa}, pampa: {gesto: reposo}}}
+  - {de: chispa, di: "Yo veo todo desde arriba.", set: {tilo: {gesto: reposo, cara: feliz}, chispa: {gesto: festejo, y: -60, dur: .8}}}
+  - {de: pampa, di: "Y yo sé hacer planes. ¿Qué podemos hacer para cruzar? ¿Un barco, un puente, o una torre?", set: {chispa: {gesto: reposo}, pampa: {gesto: explicar}, mundo: {cx: -60, cy: 40, z: 1.25, dur: .9}}}
+  - {adivina: 4.0}
+  - {de: tilo, di: "¡Un puente!", sfx: brillo, set: {tilo: {cara: risa, gesto: festejo, salto: 1}, mundo: {cx: -120, cy: 30, z: 1.1, dur: .7}}}
+  - {de: chispa, di: "¡Desde aquí veo tablas, detrás de aquel árbol!", set: {tilo: {salto: 0, gesto: reposo}, chispa: {gesto: senalar_izq, cara: feliz}}}
+  - {de: tilo, di: "¡Yo las traigo! Cuenta conmigo.", set: {tilo: {x: -700, dur: 1, gesto: saludar}}, pausa: .5}
+  - {espera: 1.2, numero: 1, sfx: pisoton, set: {tilo: {x: -440, dur: .7, gesto: reposo}, tabla: {op: 1, dur: .2}}}
+  - {de: tilo, di: "¡Una! ¡Pesada!", pausa: .3}
+  - {espera: 1.2, numero: 2, sfx: pisoton, set: {tabla2: {op: 1, dur: .2}, tilo: {salto: .5}}}
+  - {de: tilo, di: "¡Dos! ¡Muy pesada!", pausa: .3}
+  - {espera: 1.2, numero: 3, sfx: pisoton, set: {tabla3: {op: 1, dur: .2}}}
+  - {de: tilo, di: "¡Y tres! ¡Uf! ¡Pesadísima!", set: {tilo: {salto: 0, cara: mareo}}}
+  - {de: pampa, di: "¡Perfecto! Tres tablas, para tres amigos.", set: {pampa: {cara: risa, gesto: festejo}, tilo: {cara: feliz}}, pausa: .6}
+
+- fondo: pradera
+  hora: dia
+  musica: duda
+  inicio:
+    mundo: {cx: 60, cy: 50, z: 1.1}
+    arroyo: {x: 110, y: 380}
+    piedra: {x: 110, y: 510, op: 0, capa: 1}
+    tabla: {x: -230, y: 440, s: 1.1, capa: 2}
+    tilo: {x: -400, y: 370, cara: feliz}
+    pampa: {x: -40, y: 350, cara: feliz, gesto: senalar}
+    chispa: {x: 430, y: 80, cara: feliz}
+  pasos:
+  - {de: pampa, di: "Tilo empuja. Yo sostengo. Y Chispa nos dice si está derecho.", antes: .3}
+  - {de: tilo, di: "¡A empujar!", set: {tilo: {gesto: festejo, x: -350, dur: .5}, pampa: {gesto: reposo}, tabla: {x: -40, dur: 1.2}}, pausa: .3}
+  - {de: chispa, di: "¡Más a la derecha! ¡No, la otra derecha!", set: {chispa: {cara: nervios, gesto: explicar}, tabla: {rot: .25, x: 60, dur: .6}}}
+  - {espera: 1.1, sfx: boing, set: {tabla: {rot: 1.2, y: 640, dur: .5}, tilo: {cara: sorpresa}, pampa: {cara: sorpresa}, chispa: {cara: sorpresa}}}
+  - {de: tilo, di: "¡Es culpa de Chispa! ¡Me dijo mal!", set: {tilo: {cara: pensar, gesto: senalar}, mundo: {cx: -160, cy: 60, z: 1.4, dur: .8}}}
+  - {de: chispa, di: "¡Es culpa de Tilo! ¡Empujó muy rápido!", set: {tilo: {gesto: reposo}, chispa: {cara: pensar, gesto: senalar_izq}, mundo: {cx: 350, cy: 20, z: 1.4, dur: .8}}}
+  - {de: pampa, di: "La tabla no pregunta de quién es la culpa. Pregunta cómo seguimos.", set: {chispa: {gesto: reposo}, pampa: {cara: calma, gesto: explicar}, mundo: {cx: 0, cy: 60, z: 1.45, dur: .9}}, pausa: .8}
+  - {de: tilo, di: "Perdón, Chispa. Voy más despacio.", set: {tilo: {cara: triste, gesto: saludar}, pampa: {gesto: reposo}, mundo: {cx: 0, cy: 40, z: 1.12, dur: .8}}}
+  - {de: chispa, di: "Perdón, Tilo. Yo voy a decir: para el árbol, o para la piedra. Así se entiende.", set: {chispa: {cara: feliz, gesto: explicar}, tilo: {cara: feliz, gesto: reposo}, piedra: {op: 1, dur: .3}}, pausa: .6}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 60, cy: 40, z: 1.08}
+    arroyo: {x: 110, y: 380}
+    piedra: {x: 110, y: 510, capa: 1}
+    tabla: {x: -230, y: 440, s: 1.1, capa: 2}
+    puente: {x: 110, y: 385, op: 0, capa: 2}
+    rana: {x: -760, y: 400, s: .8}
+    manzano: {x: 720, y: 350, s: 1.05}
+    tilo: {x: -400, y: 370, cara: feliz}
+    pampa: {x: -70, y: 345, cara: feliz}
+    chispa: {x: 420, y: 60, cara: feliz}
+  pasos:
+  - {de: pampa, di: "Otra vez. Todos juntos. Tú también, pon las manos adelante, y empuja despacito.", antes: .3, set: {pampa: {gesto: explicar}}}
+  - {de: chispa, di: "Para la piedra. Despacito. Despacito.", set: {pampa: {gesto: reposo}, tilo: {gesto: festejo}, chispa: {gesto: senalar_izq}, tabla: {x: -110, dur: 2.4}}}
+  - {espera: 2.2, sfx: tambor, set: {tilo: {x: -350, dur: 2}, tabla: {x: 10, dur: 2}}}
+  - {de: tilo, di: "¡Con un canto sale mejor! Uno empuja, otro guía. ¡Y otro trae la alegría!", sfx: tambor, set: {tilo: {salto: .5, cara: risa}, pampa: {salto: .5, cara: risa}}}
+  - {de: pampa, di: "¡Ahora tú! Uno empuja, otro guía.", sfx: tambor, pausa: .2}
+  - {espera: 2.2, sfx: tambor, set: {tabla: {x: 60, dur: 2}}}
+  - {de: chispa, di: "¡Y otro trae la alegría!", sfx: tambor, set: {chispa: {gesto: festejo, cara: risa}}, pausa: .2}
+  - {espera: 2.0, sfx: tambor, set: {tilo: {salto: 0}, pampa: {salto: 0}}}
+  - {de: chispa, di: "¡Un poquito más! ¡Ahí!", set: {tabla: {x: 110, y: 385, s: 1.4, dur: 1.4}, chispa: {cara: risa, gesto: festejo}}}
+  - {de: tilo, di: "¡Quedó! ¡Hicimos un puente!", sfx: brillo, brillos: tilo, set: {puente: {op: 1, dur: .2}, tabla: {op: 0, dur: .2}, tilo: {cara: risa, salto: 1}, pampa: {cara: risa, gesto: festejo}}, pausa: .6}
+  - {de: pampa, di: "Ahora hay que cruzar en fila, sin correr, y sin hacer ruido. En puntas de pie.", set: {tilo: {salto: 0, gesto: reposo, cara: normal}, pampa: {gesto: explicar, cara: normal}, mundo: {cx: 0, cy: 50, z: 1.2, dur: .8}}}
+  - {de: tilo, di: "Shhh. Camina en puntas de pie, con nosotros.", vel: .9, set: {tilo: {cara: calma}, pampa: {gesto: reposo}}}
+  - {espera: 4.2, sfx: pensar, set: {tilo: {x: 330, y: 380, dur: 4}, pampa: {x: 60, y: 380, dur: 4}, chispa: {x: 520, dur: 3}, mundo: {cx: 240, cy: 40, z: 1.12, dur: 4}}}
+  - {espera: 1.4, set: {tilo: {x: 400, y: 370, dur: 1.2}, pampa: {x: 90, y: 380, dur: 1}}}
+  - {de: tilo, di: "¡Cruzamos! ¡Los tres primeros!", sfx: brillo, set: {tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: risa, gesto: festejo}, chispa: {cara: risa, gesto: festejo, x: 260, y: 20, dur: .8}}}
+  - {de: chispa, di: "¿Los tres primeros? ¡Eso no existe!", set: {tilo: {salto: 0}}}
+  - {de: pampa, di: "Ahora sí. Lo acabamos de inventar.", set: {pampa: {cara: feliz, gesto: explicar}}, pausa: .6}
+  - {espera: 1.5, sfx: rana, set: {rana: {x: -190, dur: 1.2}, pampa: {gesto: reposo, x: 130, dur: .8}, tilo: {cara: sorpresa, gesto: reposo}, chispa: {gesto: reposo}, mundo: {cx: 20, cy: 50, z: 1.1, dur: 1}}}
+  - {de: tilo, di: "¡Miren! La rana también quiere cruzar. Pero las ranas saben nadar.", set: {tilo: {gesto: senalar_izq}}}
+  - {de: pampa, di: "Tal vez no quiere nadar. Tal vez quiere estar con nosotros.", set: {pampa: {cara: calma}}}
+  - {de: chispa, di: "¡Entonces es un puente para cuatro! ¿Le dices que venga? ¡Ven, rana, ven!", sfx: brillo, set: {chispa: {cara: risa, gesto: saludar}, tilo: {cara: risa, gesto: saludar}}, pausa: .3}
+  - {espera: 1.8, sfx: pasos, set: {rana: {x: -20, y: 392, dur: 1.6}, pampa: {gesto: festejo, cara: risa}}, pausa: .4}
+
+- fondo: pradera
+  hora: atardecer
+  musica: magica
+  inicio:
+    mundo: {cx: 0, cy: 10, z: 1.0}
+    manzano: {x: 430, y: 350, s: 1.15}
+    canasta: {x: 110, y: 430, frente: 1, op: 0}
+    rana: {x: 250, y: 430, s: .8, frente: 1}
+    tilo: {x: -360, y: 370, cara: feliz}
+    pampa: {x: -60, y: 365, cara: feliz}
+    chispa: {x: 210, y: 0, cara: feliz, luz: .7}
+  pasos:
+  - {de: chispa, di: "Yo suelto las manzanas desde arriba.", antes: .3, sfx: pop, set: {chispa: {x: 330, y: -60, dur: .9, gesto: festejo}, mundo: {z: 1.1, cx: 40, dur: 2}}}
+  - {de: tilo, di: "¡Yo las atrapo!", sfx: boing, set: {tilo: {x: -330, gesto: festejo, cara: risa}}}
+  - {de: pampa, di: "Y yo las cuento. Una, dos, tres. Una para cada uno. Otra para la rana. Y una más, para quien nos ayudó a empujar.", sfx: pop, set: {canasta: {op: 1, dur: .3}, pampa: {gesto: explicar, cara: risa}, tilo: {gesto: reposo}, chispa: {gesto: reposo, x: 210, y: 60, dur: 1}, mundo: {cx: -30, cy: 60, z: 1.35, dur: 1}}}
+  - {de: tilo, di: "¡Esa es para ti!", set: {tilo: {gesto: senalar, cara: feliz}}, pausa: .8}
+  - {de: narrador, di: "Las manzanas estaban dulces. Pero lo más rico de ese día fue volver, los tres juntos, por el puente que nadie podía hacer solo.", set: {tilo: {gesto: reposo, cara: calma}, pampa: {gesto: reposo, cara: calma}, chispa: {cara: calma}, mundo: {cx: 0, cy: 10, z: 1.05, dur: 7}}}
+  - {de: tilo, di: "Y tú, ¿con quién harías un puente? ¿Qué sabe hacer esa persona? Cuéntaselo.", set: {tilo: {gesto: explicar, cara: feliz}, mundo: {cx: -260, cy: 60, z: 1.4, dur: 1}}, pausa: .8}
+
+- {tipo: final, fondo: pradera, hora: atardecer, texto: "¡Hasta la próxima!"}
+
+miniatura:
+  fondo: pradera
+  hora: dia
+  texto: "¡Los tres!"
+  tx: 960
+  ty: 190
+  objetos:
+    arroyo: {x: 0, y: 420, s: 1.5}
+    puente: {x: 0, y: 488, s: 1.7, capa: 1}
+  personajes:
+    tilo: {x: -560, y: 490, s: 1.35, cara: risa, gesto: festejo}
+    pampa: {x: 0, y: 480, s: 1.3, cara: sorpresa, gesto: explicar}
+    chispa: {x: 560, y: 380, s: 1.4, cara: risa, gesto: festejo}
+
+youtube:
+  titulo: "Un puente para tres 🍎 Cuento sobre trabajar juntos | El Valle de Tilo"
+  etiquetas: [cuentos infantiles, trabajo en equipo para niños, cooperación niños, amistad para niños, dibujos animados en español, preescolar, El Valle de Tilo]
+  descripcion: |
+    Del otro lado del arroyo está el manzano más dulce del valle. Tilo no puede saltar, Chispa no puede cargar y Pampa llega última. ¿Cómo van a cruzar?
+
+    🍎 Para familias: contamos tablas, empujamos juntos y cruzamos el puente en puntas de pie.
+
+    Edad sugerida: 3 a 6 años.
+    Personajes, historia, animación y música originales. Voces generadas con Kokoro-82M (Apache 2.0).

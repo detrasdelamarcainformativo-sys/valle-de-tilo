@@ -84,8 +84,40 @@ def bloques(c,t):
 def barco(c,t):
     """Barquito de hoja."""
     c.rotate(.06*math.sin(t*2.2)); hoja(c,-70,-12,140,34,0,hx('6CC46A'),hx('4E9B57')); _linea(c,[(0,-16),(0,-92)],hx('8A5A44'),6); hoja(c,4,-34,52,26,-1.35,hx('FFC94D'))
+def album(c,t):
+    """Álbum abierto de Pampa; los recuerdos se apoyan encima con capa mayor."""
+    for l in(-1,1):
+        _forma(c,[(0,0),(l*170,-14),(l*170,-196),(0,-180)],hx('7E66B8')); _forma(c,[(l*6,-8),(l*156,-22),(l*156,-184),(l*6,-170)],hx('FFFDF3'))
+    _linea(c,[(0,-4),(0,-176)],hx('D5C6F2'),7)
+    for k in(-140,-116,-92,-68,-44): _linea(c,[(-140,k-10),(-30,k)],hx('D9D3E6'),6)
+def tabla(c,t):
+    """Tabla de madera. s=1 mide 330 de largo."""
+    _forma(c,[(-158,-13),(158,-13),(158,9),(-158,9)],hx('C98A4E')); _linea(c,[(-140,-6),(120,-6)],hx('A86F3F',.6),4); _linea(c,[(-90,3),(146,3)],hx('A86F3F',.6),4)
+    for l in(-1,1): llena(c,l*142,-2,5,5,hx('7A4C2B'))
+def puente(c,t):
+    """Tres tablas atadas: se camina por encima (y = nivel de los pies)."""
+    for k in(26,8,-10): c.save(); c.translate(0,k); c.scale(1.42+k*.002,1); tabla(c,t); c.restore()
+    for l in(-1,1): _linea(c,[(l*196,-22),(l*204,36)],hx('F1DDAE'),9)
+def arroyo(c,t):
+    """Arroyo que corta el camino, visto de frente (va en el suelo)."""
+    c.new_path(); c.move_to(-150,-60); c.curve_to(-190,60,-120,160,-210,340); c.line_to(210,340); c.curve_to(130,160,200,60,150,-60); c.close_path(); g=cairo.LinearGradient(0,-60,0,340); g.add_color_stop_rgb(0,*hx('A5DDF2')); g.add_color_stop_rgb(1,*hx('5AB6DC')); c.set_source(g); c.fill_preserve(); fuente(c,hx('E9D9A6')); c.set_line_width(16); c.stroke()
+    for i in range(7):
+        u=(t*.22+i/7)%1; y=-40+u*340; x=(-70+(i*53)%140); c.new_path(); c.move_to(x-24,y); c.curve_to(x-8,y+9,x+8,y+9,x+24,y); c.set_source_rgba(1,1,1,.75*math.sin(math.pi*u)); c.set_line_width(5); c.set_line_cap(1); c.stroke()
+def piedra(c,t):
+    llena(c,0,-26,64,34,hx('A9A4BA')); llena(c,-12,-38,40,16,hx('CFCBDB')); llena(c,0,-4,70,10,hx('7FC7E3',.6))
+def cartel(c,t):
+    _linea(c,[(0,0),(0,-120)],hx('8A5A44'),14); _forma(c,[(-78,-176),(60,-176),(92,-140),(60,-104),(-78,-104)],hx('C98A4E')); llena(c,-30,-140,20,20,hx('F25C5C')); hoja(c,-30,-160,16,7,-.8,hx('5CB05C')); llena(c,20,-140,20,20,hx('F25C5C')); hoja(c,20,-160,16,7,-.8,hx('5CB05C'))
+def manzano(c,t):
+    _linea(c,[(0,0),(0,-190)],hx('8A5A44'),44)
+    for dx,dy,r in((-90,-250,86),(90,-250,86),(0,-330,104),(0,-230,96),(-60,-330,76),(66,-326,74)): llena(c,dx,dy,r,r*.92,hx('5BB56C'))
+    for dx,dy,r in((-90,-276,56),(-10,-360,70),(76,-282,50)): llena(c,dx,dy,r,r*.8,hx('7FCB78'))
+    for x,y in((-110,-220),(-46,-280),(20,-220),(70,-300),(116,-236),(-8,-350)): llena(c,x,y,17,17,hx('F25C5C')); llena(c,x-5,y-6,4,5,(1,1,1,.7))
+def farolito(c,t):
+    """Farol de mano para el fondo de las noches."""
+    g=cairo.RadialGradient(0,-40,6,0,-40,150); g.add_color_stop_rgba(0,1,.88,.5,.7); g.add_color_stop_rgba(1,1,.8,.4,0); c.set_source(g); c.new_path(); elipse(c,0,-40,150,150); c.fill(); llena(c,0,-40,32,36,hx('FFC94D')); llena(c,0,-38,12,18,(1,1,.9)); [_linea(c,[(-16,k),(16,k)],hx('5B4636'),9) for k in(-76,-4)]
 OBJETOS={k:v for k,v in list(globals().items()) if callable(v) and getattr(v,'__module__','')==__name__ and not k.startswith('_')}
-PROP=dict(x=0,y=360,s=1,op=1,rot=0,frente=0)
+OBJETOS['tabla2']=OBJETOS['tabla3']=tabla
+PROP=dict(x=0,y=360,s=1,op=1,rot=0,frente=0,capa=0)   # capa: mayor = se dibuja más adelante
 def dibujar(c,n,p,t):
     if p['op']<.01: return
     c.save(); c.translate(p['x'],p['y']); c.scale(p['s'],p['s']); c.rotate(p['rot'])

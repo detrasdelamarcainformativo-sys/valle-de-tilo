@@ -32,6 +32,7 @@ def construir(ep,cache):
     """Pasa del guion a una línea de tiempo exacta, medida sobre las voces reales."""
     esc=[]; T0=0.; voces=[]; efectos=[]; subs=[]
     for e in ep['escenas']:
+        if 'episodio' in e: continue   # los compilados insertan episodios ya hechos (ver compilar.py)
         E=dict(fondo=e['fondo'],hora=e['hora'],tipo=e.get('tipo'),t0=T0,texto=e.get('texto'),habla=[],semillas=[],brillos=[],numeros=[],adivina=[],musica=e.get('musica'),ambiente=e.get('ambiente')); t=.35; P={}
         def hablar(q,txt,t,vel=1.):
             x=voz.decir(q,txt,cache,vel*ep.get('vel_base',1.)); d=len(x)/SR; voces.append((T0+t,x)); subs.append((T0+t,T0+t+d,txt)); n=int(SR/FPS)
@@ -120,6 +121,7 @@ class Escena:
         c=cairo.Context(s.sup); c.save(); c.translate(W/2,H/2); c.scale(k,k); c.translate(-cx,-cy)
         fondos.vivo_atras(c,E['fondo'],E['hora'],t,w['luces'],w['lluvia'],w['arcoiris'])
         ob={q:E['P'][q].en(t) for q in OBJETOS if q in E['P']}
+        ob=dict(sorted(ob.items(),key=lambda u:u[1]['capa']))
         for q,p in ob.items():
             if p['frente']<.5: objetos.dibujar(c,q,p,t)
         st={q:E['P'][q].en(t) for q in DIBUJO if q in E['P']}; hab={}; ult=None
@@ -157,7 +159,7 @@ class Escena:
         for t0,q in E['brillos']:
             u=t-t0
             if 0<u<1.5:
-                ox,oy=(fondos.FAROLES[0] if q=='farol' else (st[q]['x'],st[q]['y']-170*st[q]['s'])); R=random.Random(str(t0))
+                ox,oy=(fondos.FAROLES[0] if q=='farol' else (st.get(q,ob.get(q))['x'],st.get(q,ob.get(q))['y']-(170 if q in st else 60)*st.get(q,ob.get(q))['s'])); R=random.Random(str(t0))
                 for i in range(18):
                     a=i*.349+R.random()*.3; r=(90+R.random()*190)*(1-(1-u/1.5)**3); z=16*(1-u/1.5)*(.6+R.random()); x,y=ox+math.cos(a)*r,oy+math.sin(a)*r; c.new_path()
                     for j in range(8): b=j*math.pi/4+u*2; rr=z if j%2==0 else z*.36; c.line_to(x+math.cos(b)*rr,y+math.sin(b)*rr)

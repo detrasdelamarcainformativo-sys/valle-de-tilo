@@ -4,7 +4,7 @@ Datos: Metricool marca 9174843 · canal @ElValleDeTilo2026 (UCgml5loEmesiD6eQDz1
 Presupuesto cero: ninguna API, crédito ni servicio pago. Límite de Metricool Free: 20 publicaciones por mes calendario.
 
 ## Parte 1: preparar (sin publicar nada)
-1. Leer SKILL.md y ESTADO.md. Elegir los temas siguientes, sin repetir estrategia ni estructura de los últimos episodios.
+1. Leer SKILL.md y ESTADO.md, y respetar lo que ESTADO.md dice sobre lo ya hecho. Elegir los temas siguientes, sin repetir estrategia ni estructura de los últimos episodios.
 2. Objetivo semanal: 1 episodio de 5 a 7 min y 2 Shorts verticales. Si no alcanza el tiempo o la calidad, entregar menos y decirlo; primero se recortan Shorts.
    - El episodio llega a 5-7 min con más historia, juego y participación, nunca con pausas o repeticiones de relleno.
    - Compilado: uno por mes calendario, de 15 a 20 min, cuando haya episodios aprobados suficientes para llegar a esa duración sin repetir ninguno (se espera a las 3 o 4 semanas). Con apertura y escenas de unión NUEVAS que den un hilo a las historias, empezando por la más fuerte. Si el mes ya tiene uno, no hacer otro. Anotarlo en ESTADO.md.

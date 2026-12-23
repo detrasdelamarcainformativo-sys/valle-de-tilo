@@ -27,7 +27,7 @@ Cada historia: un deseo concreto -> un problema -> dos intentos fallidos y graci
 Variar siempre: tema, lugar, hora, quién tiene el problema, quién lo resuelve, tipo de participación (respirar, contar, buscar, adivinar, moverse). No repetir la respiración en todos: YouTube no monetiza el contenido que parece hecho con la misma plantilla.
 Nunca: marcas, personajes ajenos, miedo, burla, castigos, consejos médicos, retos peligrosos, pedir suscripción a los niños, "mira otro video".
 
-Episodios hechos: ep01 La luz de Chispa (nervios, respirar). Ideas: ep02 El plan de Pampa se moja (frustración: plan B) · ep03 Tilo no sabe esperar (paciencia: esperar cantando) · ep04 La sombra gigante (miedo a la oscuridad: investigar) · ep05 Un puente para tres (cooperar, contar) · ep06 El eco del valle (escuchar) · ep07 Pampa dice que no (límites) · ep08 El farol roto (reparar y pedir perdón).
+Episodios hechos: ver ESTADO.md. Ideas: ep06 El eco del valle (escuchar) · ep07 Pampa dice que no (límites) · ep08 El farol roto (reparar y pedir perdón).
 
 ## Formato de pasos
 `{de, di, set, sfx, antes, pausa, vel}` habla · `{espera: s}` acción sin voz · `{respirar: 1, inhala, exhala, luz, solo, camara}` respiración guiada.
@@ -36,12 +36,15 @@ Episodios hechos: ep01 La luz de Chispa (nervios, respirar). Ideas: ep02 El plan
 - Mundo: `cx, cy, z` (cámara; 1 = plano general, 1.45 = medio, 1.75 = primer plano) y `luces` (0 a 7, solo `arbol`).
 - Caras: normal feliz risa sorpresa triste nervios pensar calma mareo. Gestos: reposo saludar festejo pensar panza explicar senalar senalar_izq flor diente.
 - Participación: `numero: 1` muestra un número grande; `{adivina: 3.8}` muestra un `?` con reloj y deja responder.
-- Objetos (en `inicio` y `set`, como un personaje; `op` 0/1 los oculta o muestra, `frente: 1` los pone delante): manta canasta lista_mojada nube charco carpa rana tambor semilla brote maceta regadera sombra_gigante oso linterna torre bloques barco.
+- Objetos (en `inicio` y `set`, como un personaje; `op` 0/1 los oculta o muestra, `frente: 1` los pone delante): manta canasta lista_mojada nube charco carpa rana tambor semilla brote maceta regadera sombra_gigante oso linterna torre bloques barco tabla puente arroyo piedra cartel manzano farolito album. `capa` ordena los que se superponen (mayor = más adelante).
 - Mundo, además: `lluvia` 0/1, `arcoiris` 0/1, `sacude` 0 a 1.6.
 - Ritmo del episodio: `pausa_base` (.5) y `vel_base` (.93) dan un tono más tranquilo.
 - Fondos: pradera arbol rio casa × dia atardecer noche gris. Música: alegre duda calma magica. Sfx: pop brillo apagar boing fiu giro farol gota trueno pisoton rana tambor pasos soplar. Ambiente: grillos lluvia.
 - Escenas especiales: `tipo: titulo` y `tipo: final` (con `texto`). Vertical: `vertical: true`, `z` cercano a .86 y x entre -205 y 205 con `s` cercano a .75.
 Cada 5 o 6 episodios, sumar un fondo o un objeto nuevo en `motor/fondos.py` para que la serie crezca.
+
+## Compilados
+`episodios/comp01.yaml` es el modelo: escenas de unión nuevas y `{episodio: epNN}` donde entra cada cuento. Pasos: renderizar cada episodio y el compilado con `render.py`, y después `python3 motor/compilar.py episodios/compNN.yaml`. No vuelve a codificar y deja `capitulos.txt`. Falla a propósito si un guion cambió después de su render. Para GitHub (máximo 100 MB) hacer una copia liviana con ffmpeg.
 
 ## Voces
 Kokoro-82M, licencia Apache 2.0. En español conviene evitar frases sueltas muy cortas con "luz" o "volvió": se entienden mal. No usar voces Piper en español: varias parten de un modelo base (lessac) cuyos datos tienen una licencia restrictiva.

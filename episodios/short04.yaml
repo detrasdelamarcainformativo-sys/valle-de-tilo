@@ -1,0 +1,30 @@
+# Short 4 · de Tilo no sabe esperar: el canto para esperar
+id: short04
+titulo: El canto para esperar
+vertical: true
+semilla: 71
+pausa_base: .4
+escenas:
+- fondo: rio
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: -170, cy: 110, z: 1.2}
+    tilo: {x: -200, y: 370, s: .76, cara: pensar, gesto: panza}
+    pampa: {x: 190, y: 395, s: .82, cara: feliz}
+    chispa: {x: 0, y: 30, s: .64, cara: feliz}
+    maceta: {x: -10, y: 500, s: 1.1, frente: 1}
+    brote: {x: -10, y: 428, s: .5, op: 0, frente: 1}
+  pasos:
+  - {de: tilo, di: "¿Ya creció? ¿Ya creció? ¿Ya creció?"}
+  - {de: pampa, di: "Mientras esperas, ¡canta!", set: {pampa: {gesto: festejo, cara: risa}, tilo: {cara: sorpresa, gesto: reposo}, mundo: {cx: 0, cy: 50, z: .92, dur: .6}}}
+  - {de: pampa, di: "Pasito a pasito. ¡Crece despacito!", sfx: tambor, set: {pampa: {salto: .5}, tilo: {salto: .5, cara: risa}, chispa: {salto: .5, cara: risa}}}
+  - {de: chispa, di: "Riego, canto y juego. ¡Y lo miro luego!", sfx: tambor, set: {chispa: {gesto: festejo}}}
+  - {de: tilo, di: "¡Miren! ¡Una hojita!", sfx: brillo, brillos: tilo, set: {brote: {op: 1, s: 1.2, dur: .9}, tilo: {salto: 1, gesto: festejo}, pampa: {salto: 0}, chispa: {salto: 0}}, pausa: 1.0}
+
+youtube:
+  titulo: "¿Te cuesta esperar? ¡Canta con Tilo! 🌱 #Shorts"
+  etiquetas: [paciencia para niños, aprender a esperar, canciones para niños, El Valle de Tilo]
+  descripcion: |
+    Pasito a pasito, crece despacito. Un canto cortito para cuando toca esperar.
+    Voces generadas con Kokoro-82M (Apache 2.0).

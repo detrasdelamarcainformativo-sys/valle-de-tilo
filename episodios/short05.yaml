@@ -1,0 +1,30 @@
+# Short 5 · misterio de la sombra
+id: short05
+titulo: La sombra misteriosa
+vertical: true
+semilla: 77
+pausa_base: .4
+escenas:
+- fondo: casa
+  hora: noche
+  musica: duda
+  inicio:
+    mundo: {cx: 200, cy: 20, z: .95}
+    sombra_gigante: {x: 260, y: 230, s: .62}
+    tilo: {x: 20, y: 390, s: .74, cara: nervios, gesto: panza, temblor: .5}
+    chispa: {x: 380, y: 200, s: .66, cara: normal, luz: .15}
+    oso: {x: 220, y: 500, s: 1.2, op: 0, frente: 1}
+  pasos:
+  - {de: tilo, di: "Hay algo grande en la pared, ¡y tiene orejas!"}
+  - {de: chispa, di: "¿Tú qué crees que es?", set: {tilo: {temblor: 0}, chispa: {gesto: explicar}}}
+  - {adivina: 3.4}
+  - {de: chispa, di: "¡Enciendo mi luz!", set: {chispa: {gesto: festejo, cara: feliz}}, pausa: .1}
+  - {espera: 1.1, sfx: brillo, brillos: oso, set: {chispa: {luz: 1, dur: .4}, sombra_gigante: {op: 0, dur: .5}, oso: {op: 1, dur: .5}, tilo: {cara: sorpresa}}}
+  - {de: tilo, di: "¡Era mi oso! ¡Qué susto más chiquito!", set: {tilo: {cara: risa, gesto: festejo, salto: 1}, chispa: {cara: risa}}, pausa: 1.0}
+
+youtube:
+  titulo: "¿Qué hay en la pared? 🔦 La sombra misteriosa #Shorts"
+  etiquetas: [miedo a la oscuridad niños, sombras para niños, adivinanzas para niños, El Valle de Tilo]
+  descripcion: |
+    Una sombra enorme, dos orejas... ¿quién será? Con un poco de luz, el misterio se vuelve amigo.
+    Voces generadas con Kokoro-82M (Apache 2.0).
