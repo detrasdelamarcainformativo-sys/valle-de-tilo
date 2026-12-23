@@ -19,7 +19,7 @@ class Pista:
             v=l[0][2]
             for t0,d,x in l[1:]:
                 if t<t0: break
-                v+= (x-v)*suave((t-t0)/d)
+                v=x if d<=.0101 else v+(x-v)*suave((t-t0)/d)
             r[a]=v
         return r
 def abre(d):
