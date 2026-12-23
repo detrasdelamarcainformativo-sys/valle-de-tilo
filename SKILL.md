@@ -14,10 +14,10 @@ Todo corre en esta carpeta: guion YAML -> voces -> animación -> música -> vide
 5. `python3 motor/render.py episodios/epNN.yaml` en segundo plano (unos 4 a 8 min con 2 núcleos). Deja en `salida/epNN/` el .mp4, los subtítulos .srt y la miniatura.
 6. Entregar .mp4, miniatura, .srt y los datos de `youtube:` para pegar. **Una persona ve y aprueba cada video antes de publicar.** Nunca decir que algo está publicado sin comprobarlo.
 
-Tanda semanal: 2 episodios (martes y viernes) + 3 Shorts (lunes, miércoles y sábado). Si no alcanza el tiempo, entregar menos videos, nunca peores.
+Plan: 1 episodio de 5 a 7 min (martes) + 2 Shorts (jueves y sábado) por semana, y 1 compilado de 15 a 20 min por mes. Detalle en TANDA_SEMANAL.md. Si no alcanza el tiempo, entregar menos videos, nunca peores.
 
 ## Biblia de la serie
-Edad: 3 a 6. Español latino neutro ("tú"). Duración: 2 a 4 min (unas 250 a 380 palabras).
+Edad: 3 a 6. Español latino neutro ("tú"). Duración: 5 a 7 min (orientativo: 550 a 800 palabras más juego y acción; medir con --cuadros, que informa la duración real).
 - **Tilo** (él): brotecito naranja, curioso e impulsivo. Propone la primera idea, que suele fallar de forma graciosa. El brote de su cabeza se mueve con el ánimo.
 - **Pampa** (ella): mulita con anteojos, planificadora y serena. Hace listas. Si se pone nerviosa se hace bolita. No da sermones: cuenta lo que le pasa a ella.
 - **Chispa** (ella): luciérnaga veloz y sensible. Su luz muestra lo que siente (`luz` 0 a 1).
