@@ -1,0 +1,6 @@
+salida/
+modelos/
+tmp/
+__pycache__/
+publicar/credenciales.json
+publicar/token.json

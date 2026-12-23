@@ -1,0 +1,117 @@
+# Episodio 1 · guion + puesta en escena. Este archivo es TODO lo que cambia de un episodio a otro.
+id: ep01
+titulo: La luz de Chispa
+semilla: 11
+escenas:
+- tipo: titulo
+  fondo: pradera
+  hora: atardecer
+
+- fondo: pradera
+  hora: atardecer
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: -30, z: 1.0}
+    tilo: {x: -330, y: 360}
+    pampa: {x: 40, y: 360}
+    chispa: {x: 1200, y: 60}
+  pasos:
+  - {de: narrador, di: "En el Valle de los Faroles, cuando el sol se va a dormir, pasa algo maravilloso.", set: {mundo: {z: 1.12, dur: 6}}}
+  - {de: tilo, di: "¡Hola! Yo soy Tilo. ¡Y hoy es la Noche de los Faroles!", set: {tilo: {cara: feliz, gesto: saludar}, mundo: {cx: -260, cy: 60, z: 1.45, dur: .8}}}
+  - {de: pampa, di: "Yo soy Pampa, y traje mi lista. Faroles: listos. Amigos: listos.", set: {tilo: {gesto: reposo}, pampa: {gesto: explicar, cara: feliz}, mundo: {cx: 0, cy: 60, z: 1.45, dur: .8}}}
+  - {de: chispa, di: "¡Y yo soy Chispa! ¡Esta noche me toca encender el primer farol!", sfx: fiu, antes: .5, set: {chispa: {x: 400, y: 150, dur: .9, cara: feliz, gesto: festejo}, pampa: {gesto: reposo}, mundo: {cx: 40, cy: 20, z: 1.12, dur: .8}}}
+  - {de: tilo, di: "¡Con tu luz! ¡Qué emoción!", set: {tilo: {cara: risa, gesto: festejo, salto: 1}, chispa: {gesto: reposo}}}
+  - {de: chispa, di: "Sí. Todo el valle me va a mirar.", set: {tilo: {gesto: reposo, cara: feliz, salto: 0}, chispa: {cara: normal}, mundo: {cx: 380, cy: 0, z: 1.75, dur: 1.4}}}
+  - {de: chispa, di: "Todo. El valle.", vel: .85, set: {chispa: {cara: nervios, gesto: panza, luz: .5, temblor: 1}}}
+  - {espera: .9, sfx: apagar, set: {chispa: {luz: 0, cara: sorpresa, dur: .6}}}
+  - {de: chispa, di: "¡Ay! ¡Mi luz! ¡Se apagó!", set: {chispa: {cara: triste, temblor: .4}, tilo: {cara: sorpresa}, pampa: {cara: sorpresa}, mundo: {cx: 40, cy: 20, z: 1.12, dur: .8}}, pausa: .8}
+
+- fondo: arbol
+  hora: atardecer
+  musica: duda
+  inicio:
+    mundo: {cx: 0, cy: -10, z: 1.0}
+    tilo: {x: -400, y: 360, cara: pensar, gesto: pensar}
+    pampa: {x: 400, y: 360}
+    chispa: {x: 10, y: 170, luz: 0, cara: triste}
+  pasos:
+  - {de: tilo, di: "No te preocupes, Chispa. ¡Yo sé qué hacer!", antes: .5, set: {mundo: {z: 1.14, cy: 40, dur: 2}}}
+  - {de: tilo, di: "¡Un baile! ¡Uno, dos, tres!", set: {tilo: {cara: feliz, gesto: festejo, salto: 1}, chispa: {cara: normal}}}
+  - {espera: 1.7, sfx: giro, set: {chispa: {vueltas: 2, dur: 1.6, gesto: festejo}, pampa: {cara: sorpresa}}}
+  - {de: chispa, di: "¡Uy, uy, uy! Estoy mareada. Y sigo apagada.", set: {tilo: {gesto: reposo, salto: 0, cara: sorpresa}, chispa: {cara: mareo, gesto: reposo, mareo: 1}, mundo: {cx: 0, cy: 40, z: 1.6, dur: .7}}}
+  - {de: tilo, di: "Entonces... ¡cosquillas!", set: {chispa: {mareo: 0}, tilo: {x: -215, cara: feliz, gesto: senalar, dur: .7}, mundo: {cx: -90, cy: 50, z: 1.4, dur: .7}}, sfx: boing}
+  - {de: chispa, di: "¡Ja, ja, ja! ¡Me da risa! Pero no me enciende.", set: {chispa: {cara: risa, temblor: 1}, tilo: {cara: risa}}}
+  - {de: tilo, di: "Mmm. Ya no tengo más ideas.", set: {chispa: {cara: triste, temblor: 0}, tilo: {cara: triste, gesto: pensar, x: -330, dur: .8}, mundo: {cx: 0, cy: 20, z: 1.12, dur: .8}}}
+  - {de: pampa, di: "Chispa, ¿qué sientes en la panza?", set: {pampa: {x: 290, cara: normal, gesto: explicar, dur: .8}, mundo: {cx: 160, cy: 40, z: 1.45, dur: .9}}}
+  - {de: chispa, di: "Siento como si tuviera mil hormigas bailando.", set: {chispa: {cara: nervios, gesto: panza, temblor: .5}, pampa: {gesto: reposo}}}
+  - {de: pampa, di: "A mí también me pasa. Cuando estoy nerviosa, me hago una bolita.", set: {pampa: {cara: feliz}, chispa: {temblor: 0, cara: normal}}}
+  - {espera: 1.3, sfx: boing, set: {pampa: {bola: 1, dur: .35}, tilo: {cara: sorpresa}, chispa: {cara: sorpresa}}}
+  - {de: tilo, di: "¡Oh! ¿Y cómo sales de la bolita?", set: {mundo: {cx: 0, cy: 20, z: 1.12, dur: .8}}}
+  - {de: pampa, di: "Respirando. Vengan, les muestro.", antes: .5, sfx: pop, set: {pampa: {bola: 0, dur: .35, cara: feliz, gesto: explicar}, tilo: {cara: feliz, gesto: reposo}}, pausa: .6}
+
+- fondo: rio
+  hora: atardecer
+  musica: calma
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.05}
+    tilo: {x: -420, y: 360, cara: feliz}
+    pampa: {x: 0, y: 360, cara: feliz}
+    chispa: {x: 410, y: 170, luz: 0, cara: normal}
+  pasos:
+  - {de: pampa, di: "Primero, huelo una flor. Despacito, por la nariz.", antes: .4, sfx: pop, set: {pampa: {gesto: flor, cara: calma}, mundo: {cx: 0, cy: 70, z: 1.5, dur: 1.2}}}
+  - {de: pampa, di: "Después, soplo un diente de león. Suave, por la boca.", sfx: pop, set: {pampa: {gesto: diente, cara: normal}}}
+  - {de: tilo, di: "¡Quiero probar! ¿Y tú, que estás mirando? ¡Respira con nosotros!", set: {tilo: {gesto: saludar, cara: feliz}, mundo: {cx: 0, cy: -20, z: 1.0, dur: 1}}}
+  - {respirar: 1, inhala: "Huelo la flor.", exhala: "Y soplo el diente de león."}
+  - {respirar: 1, inhala: "Otra vez. Huelo la flor.", exhala: "Y soplo el diente de león.", luz: .25}
+  - {respirar: 1, inhala: "Una más. Huelo la flor.", exhala: "Y soplo.", luz: .5}
+  - {de: chispa, di: "Las hormigas se están quedando quietas.", set: {tilo: {gesto: reposo, cara: feliz}, pampa: {gesto: reposo, cara: feliz}, chispa: {gesto: panza, cara: calma}, mundo: {cx: 300, cy: 20, z: 1.6, dur: 1}}}
+  - {de: tilo, di: "¡Chispa! ¡Estás brillando!", set: {tilo: {cara: sorpresa, gesto: senalar}, chispa: {luz: .75, dur: 1.2}, mundo: {cx: 0, cy: 0, z: 1.05, dur: .7}}}
+  - {de: chispa, di: "¡Mi luz está de vuelta!", sfx: brillo, antes: .5, set: {chispa: {luz: 1, cara: feliz, gesto: festejo, vueltas: 1, dur: .9}, tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: risa, gesto: festejo}}, brillos: chispa, pausa: 1.0}
+
+- fondo: arbol
+  hora: noche
+  musica: magica
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: -20, z: 1.0}
+    tilo: {x: -420, y: 360, cara: feliz}
+    pampa: {x: 420, y: 360, cara: feliz}
+    chispa: {x: 60, y: 200, luz: .8, cara: normal}
+  pasos:
+  - {de: narrador, di: "Y así, con todo el valle mirando, Chispa voló hasta el primer farol.", antes: .4, set: {chispa: {x: -290, y: 10, dur: 4}, mundo: {cx: -120, cy: -40, z: 1.15, dur: 4}}}
+  - {de: chispa, di: "Todavía estoy un poquito nerviosa.", set: {chispa: {cara: nervios, gesto: panza, luz: .5}, mundo: {cx: -300, cy: -60, z: 1.6, dur: .9}}}
+  - {de: pampa, di: "Está bien. Se puede estar nerviosa, y ser valiente a la vez.", set: {pampa: {gesto: explicar}, mundo: {cx: 380, cy: 60, z: 1.6, dur: .9}}}
+  - {respirar: 1, solo: chispa, inhala: "Huelo la flor.", exhala: "Y soplo.", luz: 1, camara: {cx: -290, cy: -200, z: 1.3}}
+  - {espera: 1.3, sfx: farol, set: {mundo: {luces: 1, dur: .8}, chispa: {cara: sorpresa, gesto: senalar_izq}}, brillos: farol}
+  - {espera: 3.6, sfx: brillo, set: {mundo: {luces: 7, cx: 0, cy: -30, z: 1.0, dur: 3.2}, chispa: {cara: risa, gesto: festejo, x: 0, y: 120, dur: 2.5}, tilo: {cara: sorpresa}, pampa: {cara: risa, gesto: festejo}}}
+  - {de: tilo, di: "¡Guau! ¡Cuántas luces!", set: {tilo: {cara: risa, gesto: festejo, salto: 1}}}
+  - {de: narrador, di: "Esa noche, Chispa descubrió un secreto. Los nervios no apagan tu luz. Solo te piden un respiro.", set: {tilo: {salto: 0, gesto: reposo, cara: calma}, pampa: {gesto: reposo, cara: calma}, chispa: {gesto: reposo, cara: calma}, mundo: {z: 1.2, cy: 10, dur: 7}}}
+  - {de: tilo, di: "¿Y tú? ¿También sientes hormigas en la panza? ¡Cuéntaselo a alguien que te quiera!", set: {tilo: {cara: feliz, gesto: explicar}, pampa: {cara: feliz}, chispa: {cara: feliz}, mundo: {cx: -280, cy: 60, z: 1.45, dur: .9}}, pausa: .6}
+
+- tipo: final
+  fondo: arbol
+  hora: noche
+  texto: "¡Hasta la próxima!"
+
+miniatura:
+  fondo: arbol
+  hora: atardecer
+  luces: 0
+  texto: "¿Y mi luz?"
+  tx: 960
+  ty: 200
+  personajes:
+    tilo: {x: -560, y: 480, s: 1.35, cara: sorpresa, gesto: pensar}
+    pampa: {x: 580, y: 480, s: 1.35, cara: sorpresa}
+    chispa: {x: 0, y: 440, s: 1.75, cara: nervios, gesto: panza, luz: .12}
+
+youtube:
+  titulo: "La luz de Chispa ✨ Cuento para respirar y calmar los nervios | El Valle de Tilo"
+  etiquetas: [cuentos infantiles, dibujos animados en español, respiración para niños, emociones para niños, nervios, preescolar, El Valle de Tilo]
+  descripcion: |
+    Es la Noche de los Faroles y a Chispa le toca encender el primero. Pero... ¡su luz se apagó! Tilo y Pampa la ayudan a descubrir qué pasa cuando sentimos hormigas en la panza.
+
+    🌼 Para familias: en el minuto 1:20 hacemos juntos tres respiraciones: "huelo la flor, soplo el diente de león". Pueden usarla antes de dormir, en el médico o el primer día de clases.
+
+    Edad sugerida: 3 a 6 años.
+    Personajes, historia, animación y música originales de El Valle de Tilo. Voces generadas con Kokoro-82M (Apache 2.0).

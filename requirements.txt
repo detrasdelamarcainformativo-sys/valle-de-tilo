@@ -1,0 +1,11 @@
+numpy
+opencv-python-headless
+cairocffi
+pyyaml
+soundfile
+onnxruntime
+phonemizer-fork
+espeakng-loader
+# solo para publicar por API:
+google-api-python-client
+google-auth-oauthlib

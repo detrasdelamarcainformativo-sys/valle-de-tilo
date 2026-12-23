@@ -1,0 +1,27 @@
+# Short 1 · vertical, con encuadre propio (no es un recorte del episodio)
+id: short01
+titulo: Respira con Pampa
+vertical: true
+semilla: 21
+escenas:
+- fondo: rio
+  hora: dia
+  musica: calma
+  inicio:
+    mundo: {cx: 0, cy: 10, z: .86}
+    tilo: {x: -205, y: 330, s: .74, cara: nervios, gesto: panza, temblor: .6}
+    pampa: {x: 190, y: 385, s: .86, cara: feliz}
+    chispa: {x: -20, y: 45, s: .66, luz: .2, cara: normal}
+  pasos:
+  - {de: tilo, di: "¡Siento mil hormigas en la panza!", set: {mundo: {cx: -170, cy: 110, z: 1.15, dur: .01}}}
+  - {de: pampa, di: "Son nervios. Respira conmigo.", set: {pampa: {gesto: explicar}, tilo: {temblor: 0, cara: normal}, mundo: {cx: 0, cy: 10, z: .86, dur: .7}}}
+  - {respirar: 1, inhala: "Huelo la flor.", exhala: "Y soplo el diente de león.", luz: .6}
+  - {respirar: 1, inhala: "Otra vez. Huelo la flor.", exhala: "Y soplo.", luz: 1}
+  - {de: tilo, di: "¡Las hormigas se fueron a dormir!", sfx: brillo, brillos: tilo, set: {tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: risa, gesto: reposo}, chispa: {cara: risa, gesto: festejo}}, pausa: .9}
+
+youtube:
+  titulo: "¿Hormigas en la panza? Respira con Pampa 🌼 #Shorts"
+  etiquetas: [respiración para niños, calma, emociones para niños, El Valle de Tilo]
+  descripcion: |
+    Huelo la flor... soplo el diente de león. Dos respiraciones para calmar los nervios.
+    Mira el cuento completo "La luz de Chispa" en nuestro canal.
