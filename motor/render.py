@@ -4,15 +4,15 @@ import sys, os, math, json, subprocess, random, argparse, multiprocessing as mp
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, yaml, soundfile as sf, cairocffi as cairo
 import voz, sonido, fondos
-from util import *; from personajes import *
+from util import *; from personajes import *; import objetos; from objetos import OBJETOS, PROP
 SR=48000; FPS=30; RAIZ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-MUNDO=dict(cx=0,cy=0,z=1,luces=0,guia=0,aire=0,modo=0)
+MUNDO=dict(cx=0,cy=0,z=1,luces=0,guia=0,aire=0,modo=0,lluvia=0,arcoiris=0,sacude=0)
 
 class Pista:
     """Propiedades de un personaje a lo largo del tiempo, con transición suave."""
     def __init__(s,ini): s.k={a:[(-9.,.01,float(v))] for a,v in ini.items()}
-    def pon(s,t,dur,**kw):
-        for a,v in kw.items(): s.k.setdefault(a,[(-9.,.01,0.)]).append((t,max(dur,.01),float(v)))
+    def pon(yo,t,dur,/,**kw):
+        for a,v in kw.items(): yo.k.setdefault(a,[(-9.,.01,0.)]).append((t,max(dur,.01),float(v)))
     def en(s,t):
         r={}
         for a,l in s.k.items():
@@ -32,9 +32,9 @@ def construir(ep,cache):
     """Pasa del guion a una línea de tiempo exacta, medida sobre las voces reales."""
     esc=[]; T0=0.; voces=[]; efectos=[]; subs=[]
     for e in ep['escenas']:
-        E=dict(fondo=e['fondo'],hora=e['hora'],tipo=e.get('tipo'),t0=T0,texto=e.get('texto'),habla=[],semillas=[],brillos=[],musica=e.get('musica'),ambiente=e.get('ambiente')); t=.35; P={}
+        E=dict(fondo=e['fondo'],hora=e['hora'],tipo=e.get('tipo'),t0=T0,texto=e.get('texto'),habla=[],semillas=[],brillos=[],numeros=[],adivina=[],musica=e.get('musica'),ambiente=e.get('ambiente')); t=.35; P={}
         def hablar(q,txt,t,vel=1.):
-            x=voz.decir(q,txt,cache,vel); d=len(x)/SR; voces.append((T0+t,x)); subs.append((T0+t,T0+t+d,txt)); n=int(SR/FPS)
+            x=voz.decir(q,txt,cache,vel*ep.get('vel_base',1.)); d=len(x)/SR; voces.append((T0+t,x)); subs.append((T0+t,T0+t+d,txt)); n=int(SR/FPS)
             env=np.array([np.sqrt(np.mean(x[i:i+n]**2)) for i in range(0,len(x),n)]); env=np.convolve(env,[.25,.5,.25],'same'); env=np.clip((env/(np.percentile(env,92)+1e-6)-.12)/.8,0,1)
             vo=[{'a':1.,'e':.9,'i':.95,'o':.15,'u':0.}.get(c,None) for c in txt.lower().translate(str.maketrans('áéíóú','aeiou'))]; vo=[v for v in vo if v is not None] or [.5]
             E['habla'].append((t,d,q,env.tolist(),vo)); return d
@@ -48,6 +48,8 @@ def construir(ep,cache):
             ini=e['inicio']; P={'mundo':Pista({**MUNDO,**ini.get('mundo',{})})}
             for q in DIBUJO:
                 if q in ini: P[q]=Pista({**NUM,'vueltas':0,'mareo':0,**CARAS['normal'],**GESTOS['reposo'],**abre(ini[q])})
+            for q in OBJETOS:
+                if q in ini: P[q]=Pista({**PROP,**ini[q]})
             for s in e['pasos']:
                 t+=s.get('antes',0)
                 for q,d in s.get('set',{}).items():
@@ -56,8 +58,11 @@ def construir(ep,cache):
                     P[q].pon(t,du,**abre(d))
                 if 'sfx' in s: efectos.append((T0+t,s['sfx']))
                 if 'brillos' in s: E['brillos'].append((t,s['brillos']))
+                if 'numero' in s: E['numeros'].append((t,str(s['numero'])))
+                if 'adivina' in s:   # pausa verdadera para que el niño conteste
+                    E['adivina'].append((t,float(s['adivina']))); efectos.append((T0+t,'pensar')); t+=float(s['adivina']); continue
                 if s.get('respirar'):
-                    qs=[s['solo']] if s.get('solo') else [q for q in P if q!='mundo']; di=s.get('solo') or 'pampa'
+                    qs=[s['solo']] if s.get('solo') else [q for q in P if q in DIBUJO]; di=s.get('solo') or 'pampa'
                     P['mundo'].pon(t,.4,guia=1,modo=0,aire=0); 
                     if 'camara' in s: P['mundo'].pon(t,.9,**s['camara'])
                     for q in qs: P[q].pon(t,.4,**CARAS['calma'],**GESTOS['flor'],temblor=0)
@@ -68,7 +73,7 @@ def construir(ep,cache):
                     P['mundo'].pon(t,3.4,aire=0); [P[q].pon(t,3.4,pecho=0) for q in qs]
                     if 'luz' in s and 'chispa' in P: P['chispa'].pon(t,3.,luz=s['luz'])
                     t+=3.7; P['mundo'].pon(t,.4,guia=0); continue
-                if 'di' in s: t+=hablar(s['de'],s['di'],t+.08,s.get('vel',1.))+.08+s.get('pausa',.32)
+                if 'di' in s: t+=hablar(s['de'],s['di'],t+.08,s.get('vel',1.))+.08+s.get('pausa',ep.get('pausa_base',.32))
                 else: t+=s['espera']
             E['dur']=t+.45
         E['dur']=round(E['dur']*FPS)/FPS; E['P']=P; T0+=E['dur']; esc.append(E)
@@ -86,7 +91,7 @@ def mezclar(ep,esc,voces,efectos,total,sal):
             while t<e['dur']: sonido.mete(f,g,e['t0']+t,.6); t+=4
     # la música baja sola cuando alguien habla
     b=2400; env=np.array([np.abs(v[i:i+b]).max() for i in range(0,n,b)]); act=np.convolve((env>.02).astype(float),np.ones(9)/9,'same'); g=np.interp(np.arange(n),np.arange(len(act))*b,1-.62*np.clip(act*1.6,0,1))
-    x=v+m*.42*g+f*.75; x=np.tanh(x*1.05)
+    x=v+m*.42*g*ep.get('volumen_musica',1.)+f*.75; x=np.tanh(x*1.05)
     d=int(.017*SR); L=x+.10*np.roll(m*g,d); R=x+.10*np.roll(m*g,int(d*1.6)); sf.write(sal+'.tmp.wav',np.stack([L,R],1).astype(np.float32)*.8,SR)
     subprocess.run(['ffmpeg','-v','error','-y','-i',sal+'.tmp.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','48000',sal],check=True); os.remove(sal+'.tmp.wav')
 
@@ -110,10 +115,13 @@ class Escena:
         s.sup=cairo.ImageSurface.create_for_data(memoryview(s.buf).cast('B'),cairo.FORMAT_ARGB32,W,H,W*4)
     def cuadro(s,t):
         E=s.E; w=E['P']['mundo'].en(t); W,H=s.W,s.H; k=s.m*w['z']; hw=W/2/k; hh=H/2/k
-        cx=clamp(w['cx'],-fondos.W/2+hw+4,fondos.W/2-hw-4); cy=clamp(w['cy'],-fondos.H/2+hh+4,fondos.H/2-hh-4); q=k/s.mb
+        cx=clamp(w['cx'],-fondos.W/2+hw+4,fondos.W/2-hw-4); cy=clamp(w['cy']+w['sacude']*9*math.sin(t*52),-fondos.H/2+hh+4,fondos.H/2-hh-4); q=k/s.mb
         M=np.array([[q,0,W/2-(cx+fondos.W/2)*k],[0,q,H/2-(cy+fondos.H/2)*k]],np.float32); s.sup.flush(); cv2.warpAffine(s.bg,M,(W,H),dst=s.buf,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); s.sup.mark_dirty()
         c=cairo.Context(s.sup); c.save(); c.translate(W/2,H/2); c.scale(k,k); c.translate(-cx,-cy)
-        fondos.vivo_atras(c,E['fondo'],E['hora'],t,w['luces'])
+        fondos.vivo_atras(c,E['fondo'],E['hora'],t,w['luces'],w['lluvia'],w['arcoiris'])
+        ob={q:E['P'][q].en(t) for q in OBJETOS if q in E['P']}
+        for q,p in ob.items():
+            if p['frente']<.5: objetos.dibujar(c,q,p,t)
         st={q:E['P'][q].en(t) for q in DIBUJO if q in E['P']}; hab={}; ult=None
         for t0,d,q,env,vo in E['habla']:
             if t0-.15<=t<=t0+d+.5: ult=q
@@ -154,7 +162,9 @@ class Escena:
                     a=i*.349+R.random()*.3; r=(90+R.random()*190)*(1-(1-u/1.5)**3); z=16*(1-u/1.5)*(.6+R.random()); x,y=ox+math.cos(a)*r,oy+math.sin(a)*r; c.new_path()
                     for j in range(8): b=j*math.pi/4+u*2; rr=z if j%2==0 else z*.36; c.line_to(x+math.cos(b)*rr,y+math.sin(b)*rr)
                     c.close_path(); fuente(c,hx(['FFE75A','FFFFFF','FFB3D1'][i%3])); c.fill()
-        fondos.vivo_adelante(c,E['fondo'],E['hora'],t); c.restore()
+        for q,p in ob.items():
+            if p['frente']>=.5: objetos.dibujar(c,q,p,t)
+        fondos.vivo_adelante(c,E['fondo'],E['hora'],t,w['lluvia']); c.restore()
         # --- capa fija de pantalla
         c.save(); c.translate(W/2,H/2); u=min(W/1920,H/1080) if W>H else W/1080*1.15; c.scale(u,u); alto=H/2/u
         if w['guia']>.01:
@@ -166,6 +176,16 @@ class Escena:
             else: 
                 c.save(); c.translate(0,y-14); llena(c,0,0,52+26*a,52+26*a,hx('BFE3C6',.8)); diente(c,0,0,46+26*a,.15+.85*a); c.restore()
             c.pop_group_to_source(); c.paint_with_alpha(G)
+        for t0,n in E.get('numeros',[]):
+            u=t-t0
+            if 0<u<1.15: k=rebote(u/.3)*(1-suave((u-.95)/.2)); c.save(); c.translate(0,-alto+(215 if W>H else 340)); c.scale(max(k,.01),max(k,.01)); texto(c,n,0,80,250,['FF8F66','4FA3E3','5CB05C','9A83CE','F25C8A'][(int(n) if n.isdigit() else 0)%5],'FFFFFF',.2); c.restore()
+        for t0,d in E.get('adivina',[]):
+            u=t-t0
+            if 0<u<d:
+                k=max(rebote(u/.35)*(1-suave((u-d+.25)/.25)),.01); y=-alto+(200 if W>H else 330); c.save(); c.translate(0,y); c.scale(k,k); llena(c,0,0,118,118,(1,1,1,.3)); llena(c,0,0,102,102,hx('FFF7EA'))
+                for z in range(36):
+                    if z/36<u/d: an=-math.pi/2+z*math.pi/18; llena(c,math.cos(an)*90,math.sin(an)*90,6,6,hx('FFB347'))
+                c.rotate(.08*math.sin(t*4)); texto(c,'?',0,46,140,'9A83CE','FFFFFF',.1); c.restore()
         if E['tipo']=='titulo':
             k=rebote((t-.2)/.5); y=-250+8*math.sin(t*1.5); texto(c,'El Valle de',0,y-70,120*max(k,.01),'FFFFFF','C2557A',.2); texto(c,'TILO',0,y+190,330,'arco','FFFFFF',.17,letra=t-.75,giro=.05)
             if t>3.1:
@@ -191,6 +211,8 @@ def tramo(a):
 def miniatura(ep,sal):
     """Miniatura 1280x720 con pocas palabras y caras grandes."""
     m=ep.get('miniatura',{}); f=m.get('fondo','arbol'); P={'mundo':Pista({**MUNDO,'cx':0,'cy':20,'z':1.08,'luces':m.get('luces',7)})}
+    for q,d in m.get('objetos',{}).items(): P[q]=Pista({**PROP,**d})
+    P['mundo'].pon(-8,.01,**{k:v for k,v in m.items() if k in MUNDO})
     for q,d in m.get('personajes',{}).items(): P[q]=Pista({**NUM,**CARAS['feliz'],**GESTOS['reposo'],**abre(d)})
     E=dict(fondo=f,hora=m.get('hora','noche'),tipo=None,P=P,habla=[],semillas=[],brillos=[],dur=99); S=Escena(E,1920,1080,''); S.cuadro(3.); c=cairo.Context(S.sup); y=m.get('ty',210)
     c.translate(m.get('tx',960),y); c.rotate(-.04)

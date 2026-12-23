@@ -1,0 +1,194 @@
+# Episodio 4 · miedo a la oscuridad: preguntar, mirar con luz y descubrir. Participación: hacer sombras con las manos, buscar, adivinar.
+id: ep04
+titulo: La sombra gigante
+semilla: 68
+pausa_base: .5
+vel_base: .93
+escenas:
+- {tipo: titulo, fondo: arbol, hora: noche}
+
+- fondo: casa
+  hora: noche
+  musica: calma
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: 10, z: 1.05}
+    carpa: {x: 0, y: 385, s: 1.12}
+    pampa: {x: 0, y: 375, cara: feliz, s: .92}
+    tilo: {x: -280, y: 385, cara: feliz, s: .92}
+    chispa: {x: 290, y: 190, cara: feliz, s: .95, luz: .8}
+    oso: {x: -130, y: 460, frente: 1}
+    linterna: {x: 170, y: 460, op: 0, frente: 1}
+  pasos:
+  - {de: narrador, di: "Esa noche, los tres amigos iban a dormir juntos por primera vez.", antes: .4, set: {mundo: {z: 1.2, cy: 40, dur: 5}}}
+  - {de: tilo, di: "Yo traje a mi oso. Se llama Señor Migas.", set: {tilo: {gesto: senalar}, mundo: {cx: -170, cy: 90, z: 1.5, dur: .9}}}
+  - {de: pampa, di: "Yo traje mi lista para dormir. Dientes, listos. Pijama, listo. Cuento, listo.", set: {tilo: {gesto: reposo}, pampa: {gesto: explicar}, mundo: {cx: 0, cy: 60, z: 1.35, dur: .8}}}
+  - {de: tilo, di: "¿Qué cuento? ¿Uno de osos?", set: {tilo: {cara: feliz, gesto: explicar}, pampa: {gesto: reposo}}}
+  - {de: pampa, di: "Uno muy corto. Había una vez una estrella que no podía dormir. Contó a todas sus hermanas, una, dos, tres. Y cuando llegó a la última, se durmió.", set: {pampa: {cara: calma, gesto: explicar}, mundo: {cx: 0, cy: 80, z: 1.5, dur: 3}}, pausa: .6}
+  - {de: tilo, di: "Ooh. Yo solo sé contar hasta mucho.", set: {tilo: {cara: calma, gesto: reposo}, mundo: {cx: -120, cy: 70, z: 1.4, dur: .8}}}
+  - {de: chispa, di: "Y yo traje mucho sueño. Voy a bajar mi luz.", set: {pampa: {gesto: reposo}, chispa: {cara: calma, luz: .2, dur: 1.5}, mundo: {cx: 100, cy: 30, z: 1.25, dur: .9}}}
+  - {de: narrador, di: "Todo quedó tranquilo. Muy tranquilo.", set: {tilo: {cara: calma}, pampa: {cara: calma}, mundo: {cx: 0, cy: 10, z: 1.05, dur: 3}}, pausa: 1.0}
+  - {de: tilo, di: "Eh. ¿Están despiertos?", set: {tilo: {cara: nervios}, mundo: {cx: -200, cy: 80, z: 1.5, dur: 1.2}}, pausa: .7}
+
+- fondo: casa
+  hora: noche
+  musica: duda
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 60, cy: -30, z: 1.0}
+    sombra_gigante: {x: 470, y: 250, op: 0, s: .78}
+    tilo: {x: -330, y: 375, cara: nervios, gesto: panza}
+    pampa: {x: 0, y: 375, cara: calma}
+    chispa: {x: 250, y: 190, cara: calma, luz: .2}
+    linterna: {x: 150, y: 460, op: 0, frente: 1}
+  pasos:
+  - {espera: 1.4, sfx: pasos, set: {sombra_gigante: {op: 1, dur: 1.2}}}
+  - {de: tilo, di: "Hay algo en la pared. Algo muy, muy grande. Y tiene orejas.", set: {tilo: {temblor: .6}}}
+  - {de: chispa, di: "¡Uy! ¡Lo veo! ¿Es un monstruo?", set: {chispa: {cara: sorpresa, gesto: festejo}, pampa: {cara: sorpresa}}}
+  - {espera: .9, sfx: boing, set: {pampa: {bola: 1, dur: .3}}}
+  - {de: tilo, di: "¿Pampa? ¿Tú también tienes miedo?", set: {tilo: {temblor: 0, cara: sorpresa}, mundo: {cx: -120, cy: 70, z: 1.4, dur: .8}}}
+  - {de: pampa, di: "Sí. Un poquito. El miedo me avisa que mire con cuidado.", antes: .4, sfx: pop, set: {pampa: {bola: 0, dur: .35, cara: nervios}}}
+  - {de: chispa, di: "Mi corazón hace pum, pum, pum.", set: {chispa: {cara: nervios, gesto: panza}, mundo: {cx: 180, cy: 40, z: 1.4, dur: .8}}}
+  - {de: tilo, di: "El mío también. ¿Nos damos la mano?", set: {tilo: {x: -200, dur: .8, cara: normal, gesto: senalar}, chispa: {x: 330, dur: .8, gesto: reposo}, mundo: {cx: 0, cy: 50, z: 1.3, dur: .9}}}
+  - {de: narrador, di: "Con las manos juntas, el miedo seguía ahí. Pero ya no eran uno, eran tres.", pausa: .7}
+
+- fondo: casa
+  hora: noche
+  musica: duda
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: 10, z: 1.1}
+    tilo: {x: -300, y: 375, cara: nervios}
+    pampa: {x: 0, y: 375, cara: normal}
+    chispa: {x: 290, y: 150, cara: nervios, luz: .3}
+  pasos:
+  - {de: pampa, di: "Cuando está oscuro, los ruidos también parecen más grandes. Escuchemos.", antes: .3, set: {pampa: {gesto: explicar}}}
+  - {espera: 1.4, sfx: gota, set: {pampa: {gesto: reposo}, tilo: {cara: sorpresa}, chispa: {cara: sorpresa}}}
+  - {de: tilo, di: "¿Qué fue eso? ¿Un dragón que gotea?", set: {tilo: {temblor: .5}}}
+  - {de: chispa, di: "Tú que escuchas bien, ¿qué era?", set: {chispa: {cara: normal, gesto: explicar}}}
+  - {adivina: 3.6}
+  - {de: pampa, di: "¡Una gotita en la cocina! Hola, gotita.", set: {tilo: {temblor: 0, cara: feliz}, pampa: {cara: feliz, gesto: saludar}, chispa: {gesto: reposo, cara: feliz}}}
+  - {espera: 1.5, sfx: rana, set: {pampa: {gesto: reposo}, tilo: {cara: sorpresa}}}
+  - {de: tilo, di: "¡Esa la sé! ¡Es una rana, que tampoco puede dormir!", set: {tilo: {cara: risa, gesto: festejo}}}
+  - {de: chispa, di: "Cuando sé qué es, me da menos miedo.", set: {chispa: {cara: calma}, tilo: {gesto: reposo}, mundo: {cx: 130, cy: 30, z: 1.35, dur: .9}}, pausa: .5}
+  - {de: pampa, di: "Entonces, vamos a descubrir la sombra.", set: {pampa: {cara: feliz, gesto: festejo}, mundo: {cx: 0, cy: 10, z: 1.1, dur: .8}}, pausa: .6}
+
+- fondo: casa
+  hora: noche
+  musica: duda
+  inicio:
+    mundo: {cx: 60, cy: -20, z: 1.0}
+    sombra_gigante: {x: 470, y: 250, s: .78}
+    tilo: {x: -300, y: 375, cara: pensar, gesto: pensar}
+    pampa: {x: 0, y: 375, cara: normal}
+    chispa: {x: 230, y: 160, cara: normal, luz: .3}
+    linterna: {x: 130, y: 450, op: 0, frente: 1}
+    oso: {x: 330, y: 400, op: 0, frente: 1, s: .9}
+  pasos:
+  - {de: pampa, di: "Hagamos una pregunta de detective. ¿Qué sabemos?", antes: .3, set: {pampa: {gesto: explicar}, mundo: {z: 1.12, cy: 10, dur: 1}}}
+  - {de: tilo, di: "Que es grande.", numero: 1, set: {tilo: {gesto: festejo}}}
+  - {de: chispa, di: "Que tiene dos orejas.", numero: 2, set: {tilo: {gesto: reposo}, chispa: {gesto: explicar}}}
+  - {de: pampa, di: "Y que no se mueve si nosotros no nos movemos.", numero: 3, set: {chispa: {gesto: reposo}, pampa: {cara: pensar, gesto: pensar}}}
+  - {de: tilo, di: "¿Tú qué crees que es?", set: {tilo: {gesto: senalar}}}
+  - {adivina: 3.8}
+  - {de: tilo, di: "Yo digo que es un conejo gigante, que vino a pedir azúcar.", set: {tilo: {gesto: explicar, cara: normal}}}
+  - {de: chispa, di: "Yo digo que es una montaña con sombrero.", set: {chispa: {cara: risa, gesto: explicar}, tilo: {gesto: reposo}}}
+  - {de: pampa, di: "Yo digo que hay que mirar.", set: {pampa: {cara: normal, gesto: explicar}, chispa: {gesto: reposo}}}
+  - {de: chispa, di: "Solo hay una forma de saberlo. ¡Voy a encender mi luz!", set: {chispa: {cara: feliz, gesto: festejo}, tilo: {gesto: reposo}}}
+  - {de: tilo, di: "Ayúdanos a contar. ¡Uno, dos, tres!", set: {tilo: {cara: nervios, gesto: saludar}}, pausa: .3}
+  - {espera: 1.8, sfx: brillo, brillos: chispa, set: {chispa: {luz: 1, dur: .5}, sombra_gigante: {op: 0, dur: .7}, oso: {op: 1, dur: .7}, pampa: {cara: sorpresa, gesto: reposo}, tilo: {cara: sorpresa, gesto: reposo}, mundo: {cx: 200, cy: 60, z: 1.35, dur: 1}}}
+  - {de: tilo, di: "¡Señor Migas! ¡Eras tú!", set: {tilo: {x: 110, dur: .9, cara: risa, gesto: festejo}, pampa: {x: -230, dur: .8, cara: risa}, chispa: {x: 430, y: 20, dur: .8}}}
+  - {de: pampa, di: "Un oso chiquito, con una sombra grandota.", set: {pampa: {cara: risa, gesto: festejo}, chispa: {cara: risa}, mundo: {cx: 40, cy: 40, z: 1.15, dur: .8}}, pausa: .7}
+
+- fondo: casa
+  hora: noche
+  musica: alegre
+  inicio:
+    mundo: {cx: 60, cy: -20, z: 1.02}
+    sombra_gigante: {x: 470, y: 250, op: 0, s: .5}
+    tilo: {x: -330, y: 375, cara: feliz}
+    pampa: {x: 0, y: 375, cara: feliz, gesto: explicar}
+    chispa: {x: 250, y: 140, cara: feliz, luz: .9}
+    oso: {x: 180, y: 430, frente: 1}
+    linterna: {x: 130, y: 460, op: 0, frente: 1}
+  pasos:
+  - {de: pampa, di: "La luz viene de aquí, el oso está en el medio, y la sombra va a la pared.", antes: .3}
+  - {de: tilo, di: "¿Y si acercamos el oso a la luz?", set: {tilo: {gesto: explicar}, pampa: {gesto: pensar}}}
+  - {espera: 1.6, sfx: fiu, set: {sombra_gigante: {op: .9, s: .95, dur: 1.2}, oso: {x: 240, dur: 1}}}
+  - {de: chispa, di: "¡Más grande! ¿Y si lo alejamos?", set: {chispa: {cara: risa}}}
+  - {espera: 1.6, sfx: fiu, set: {sombra_gigante: {s: .38, dur: 1.2}, oso: {x: 150, dur: 1}}}
+  - {de: tilo, di: "¡Se hizo chiquita! ¡Ahora yo soy más grande que el monstruo!", set: {tilo: {cara: risa, gesto: festejo, salto: 1}}}
+  - {de: pampa, di: "Tú también puedes. Pon tus manos cerca de una luz, y haz un pajarito.", set: {tilo: {salto: 0, gesto: reposo}, pampa: {gesto: festejo, cara: risa}, sombra_gigante: {op: 0}, mundo: {cx: 0, cy: 40, z: 1.25, dur: .8}}}
+  - {espera: 3.6, sfx: pensar, set: {tilo: {gesto: festejo}, chispa: {gesto: festejo}}}
+  - {de: chispa, di: "¡Qué lindo te salió!", set: {chispa: {cara: risa}}, pausa: .5}
+  - {de: tilo, di: "¡Ahora yo! Miren mi sombra. ¿Qué animal soy?", set: {tilo: {x: 210, gesto: festejo, cara: feliz, dur: .9}, oso: {op: 0, dur: .3}, pampa: {x: -200, gesto: reposo, dur: .9}, chispa: {x: 0, y: 90, gesto: reposo, dur: .9}, sombra_gigante: {op: .9, s: .7, dur: .8}, mundo: {cx: 90, cy: -20, z: 1.0, dur: .9}}}
+  - {adivina: 3.8}
+  - {de: pampa, di: "¡Un conejo!", set: {pampa: {cara: risa, gesto: festejo}}}
+  - {de: chispa, di: "¡Un burrito!", set: {chispa: {cara: risa, gesto: festejo}}}
+  - {de: tilo, di: "¡No! ¡Soy un Tilo con las manos en la cabeza!", set: {tilo: {cara: risa, salto: 1}}}
+  - {de: narrador, di: "Se rieron tanto, que hasta la sombra parecía reírse.", set: {tilo: {salto: .4}, sombra_gigante: {op: .5, dur: 2}}, pausa: .7}
+
+- fondo: arbol
+  hora: noche
+  musica: magica
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: -10, z: 1.0}
+    tilo: {x: -350, y: 360, cara: sorpresa}
+    pampa: {x: 0, y: 360, cara: feliz}
+    chispa: {x: 370, y: 110, cara: feliz, luz: .9}
+    rana: {x: 640, y: 410, s: .8}
+  pasos:
+  - {de: pampa, di: "¿Saben qué? Hay cosas que solo se ven cuando está oscuro. Vengan.", antes: .3, set: {pampa: {gesto: explicar}, mundo: {z: 1.1, cy: 20, dur: 3}}}
+  - {de: tilo, di: "¿Qué cosas?", set: {tilo: {cara: pensar, gesto: pensar}, pampa: {gesto: reposo}}}
+  - {de: pampa, di: "Busquemos tres. Tú también, mira bien la pantalla.", set: {pampa: {gesto: festejo, cara: risa}, mundo: {cx: 0, cy: -60, z: 1.0, dur: 1}}}
+  - {adivina: 4.0}
+  - {de: chispa, di: "¡Las estrellas!", numero: 1, sfx: farol, set: {chispa: {cara: risa, gesto: festejo}, pampa: {gesto: reposo}}}
+  - {de: tilo, di: "¡La luna! ¡Parece una galleta!", numero: 2, sfx: farol, set: {tilo: {cara: risa, gesto: festejo}, chispa: {gesto: reposo}}}
+  - {de: pampa, di: "¡Y los faroles del valle!", numero: 3, sfx: farol, set: {pampa: {cara: risa, gesto: festejo}, mundo: {luces: 7, dur: 3}}, pausa: 1.6}
+  - {de: tilo, di: "De día, todo esto está escondido. La oscuridad también guarda cosas lindas.", set: {tilo: {cara: calma, gesto: reposo}, pampa: {cara: calma, gesto: reposo}, chispa: {cara: calma}, mundo: {cx: -120, cy: 20, z: 1.25, dur: 1.5}}, pausa: .9}
+  - {de: chispa, di: "Mis alas ya tienen sueño.", set: {mundo: {cx: 160, cy: 0, z: 1.3, dur: .9}}, pausa: .4}
+  - {de: tilo, di: "Y mi panza también. Ah, no. Esa tiene hambre.", set: {tilo: {gesto: panza, cara: feliz}, chispa: {cara: risa}, pampa: {cara: risa}, mundo: {cx: -200, cy: 50, z: 1.4, dur: .9}}, pausa: .8}
+
+- fondo: casa
+  hora: noche
+  musica: magica
+  ambiente: grillos
+  inicio:
+    mundo: {cx: 0, cy: 20, z: 1.1}
+    carpa: {x: 0, y: 385, s: 1.12}
+    pampa: {x: 0, y: 375, cara: calma, s: .92}
+    tilo: {x: -280, y: 385, cara: feliz, s: .92}
+    chispa: {x: 290, y: 190, cara: calma, s: .95, luz: .5}
+    oso: {x: -130, y: 460, frente: 1}
+  pasos:
+  - {de: tilo, di: "¿Chispa? ¿Puedes dejar una lucecita?", antes: .4, set: {mundo: {cx: -60, cy: 60, z: 1.3, dur: 2}}}
+  - {de: chispa, di: "Claro. Chiquita, como una estrella.", set: {chispa: {luz: .4, dur: 1}, tilo: {cara: calma}}}
+  - {de: narrador, di: "La casa estaba tan oscura como antes. Pero ahora sabían qué había en ella: una mesa, un estante, un oso, y tres amigos.", set: {mundo: {cx: 0, cy: 10, z: 1.05, dur: 6}}}
+  - {de: tilo, di: "Buenas noches, sombra.", set: {tilo: {cara: calma, gesto: saludar}}, pausa: .8}
+  - {de: narrador, di: "Y a ti, ¿qué te ayuda cuando está oscuro? Cuéntaselo a alguien antes de dormir.", set: {tilo: {gesto: reposo}}, pausa: .8}
+
+- {tipo: final, fondo: arbol, hora: noche, texto: "¡Buenas noches!"}
+
+miniatura:
+  fondo: casa
+  hora: noche
+  texto: "¿Quién es?"
+  tx: 560
+  ty: 190
+  objetos:
+    sombra_gigante: {x: 420, y: 470, s: 1.35}
+  personajes:
+    tilo: {x: -600, y: 500, s: 1.45, cara: sorpresa, gesto: festejo}
+    pampa: {x: -110, y: 500, s: 1.4, cara: nervios, gesto: panza}
+
+youtube:
+  titulo: "La sombra gigante 🔦 Cuento sobre el miedo a la oscuridad | El Valle de Tilo"
+  etiquetas: [miedo a la oscuridad niños, cuentos para dormir, cuentos infantiles, emociones para niños, sombras para niños, preescolar, El Valle de Tilo]
+  descripcion: |
+    Es de noche y en la pared hay algo muy grande... ¡con orejas! Tilo, Pampa y Chispa investigan con una luz y descubren un secreto.
+
+    🔦 Para familias: después del cuento pueden jugar a hacer sombras con las manos.
+
+    Edad sugerida: 3 a 6 años.
+    Personajes, historia, animación y música originales. Voces generadas con Kokoro-82M (Apache 2.0).

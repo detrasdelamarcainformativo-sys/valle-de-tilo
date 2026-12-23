@@ -1,0 +1,33 @@
+# Short 3 · juego de escuchar y adivinar
+id: short03
+titulo: Adivina qué suena
+vertical: true
+semilla: 52
+escenas:
+- fondo: rio
+  hora: atardecer
+  musica: calma
+  inicio:
+    mundo: {cx: 0, cy: 30, z: .92}
+    tilo: {x: -200, y: 370, s: .74, cara: feliz, gesto: saludar}
+    pampa: {x: 185, y: 395, s: .82, cara: feliz}
+    chispa: {x: 0, y: 40, s: .64, cara: feliz}
+    rana: {x: -20, y: 470, op: 0, s: .95, frente: 1}
+    tambor: {x: -20, y: 480, op: 0, s: .9, frente: 1}
+  pasos:
+  - {de: tilo, di: "¿Puedes adivinar qué suena? Escucha bien.", set: {tilo: {gesto: explicar}}, pausa: .3}
+  - {espera: 1.5, sfx: rana, set: {tilo: {cara: calma, gesto: reposo}, pampa: {cara: calma}, chispa: {cara: calma}}}
+  - {adivina: 3.0}
+  - {de: chispa, di: "¡Una rana!", sfx: pop, set: {rana: {op: 1, dur: .2}, chispa: {cara: risa, gesto: festejo}, tilo: {cara: risa}, pampa: {cara: risa}}, pausa: 1.3}
+  - {de: pampa, di: "Ahora, este.", set: {rana: {op: 0}, chispa: {gesto: reposo, cara: calma}, tilo: {cara: calma}, pampa: {cara: calma}}, pausa: .3}
+  - {espera: 1.7, sfx: tambor}
+  - {adivina: 3.0}
+  - {de: tilo, di: "¡Es un tambor!", sfx: pop, brillos: tilo, set: {tambor: {op: 1, dur: .2}, tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: risa}, chispa: {cara: risa}}, pausa: 1.3}
+  - {de: pampa, di: "¿Qué suena ahora en tu casa? Cierra los ojos, y escucha.", set: {tambor: {op: 0}, tilo: {salto: 0, gesto: reposo}, pampa: {gesto: explicar, cara: feliz}}, pausa: 1.0}
+
+youtube:
+  titulo: "¿Adivinas qué suena? 🐸🥁 Juego para escuchar #Shorts"
+  etiquetas: [juegos para niños, adivinar sonidos, sonidos para niños, preescolar, El Valle de Tilo]
+  descripcion: |
+    Cerramos los ojos, escuchamos y adivinamos. ¿Cuántos sonidos descubriste?
+    Voces generadas con Kokoro-82M (Apache 2.0).

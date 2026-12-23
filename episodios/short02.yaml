@@ -1,0 +1,33 @@
+# Short 2 · sacar el enojo con pisotones. Historia propia, no recorte.
+id: short02
+titulo: Tres pisotones de trueno
+vertical: true
+semilla: 41
+escenas:
+- fondo: casa
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: -60, cy: 40, z: 1.1}
+    tilo: {x: -215, y: 385, s: .74, cara: normal}
+    pampa: {x: 165, y: 400, s: .82, cara: triste, gesto: panza, temblor: .5}
+    chispa: {x: -60, y: 30, s: .62, cara: normal}
+    bloques: {x: 60, y: 520, s: .85, frente: 1}
+    torre: {x: -20, y: 520, s: .8, op: 0, frente: 1}
+  pasos:
+  - {de: pampa, di: "¡Se me cayó mi torre, y estoy muy enojada!", set: {mundo: {cx: 120, cy: 160, z: 1.25, dur: .01}}}
+  - {de: tilo, di: "¿Tienes un trueno en la panza? ¡Sácalo por los pies!", set: {pampa: {temblor: 0}, tilo: {cara: feliz, gesto: explicar}, mundo: {cx: -20, cy: 60, z: .92, dur: .6}}}
+  - {de: tilo, di: "Ponte de pie. ¡Uno!", set: {tilo: {gesto: festejo}}, pausa: 0}
+  - {espera: 1.0, numero: 1, sfx: pisoton, set: {tilo: {salto: 1}, pampa: {salto: 1, cara: pensar, gesto: reposo}, chispa: {salto: 1}, mundo: {sacude: 1, dur: .05}}}
+  - {de: tilo, di: "¡Dos!", set: {mundo: {sacude: 0}}, pausa: 0}
+  - {espera: 1.0, numero: 2, sfx: pisoton, set: {mundo: {sacude: 1.2, dur: .05}}}
+  - {de: tilo, di: "¡Y tres!", set: {mundo: {sacude: 0}}, pausa: 0}
+  - {espera: 1.4, numero: 3, sfx: trueno, set: {mundo: {sacude: 1.6, dur: .05}, pampa: {gesto: festejo}}}
+  - {de: pampa, di: "Ahora mi trueno es chiquitito. ¡Vamos a armar otra torre!", sfx: brillo, brillos: pampa, set: {bloques: {op: 0, dur: .3}, torre: {op: 1, dur: .5}, mundo: {sacude: 0, dur: .4}, tilo: {salto: 0, cara: risa}, chispa: {salto: 0, cara: risa, gesto: festejo}, pampa: {salto: 0, cara: risa, gesto: festejo}}, pausa: .8}
+
+youtube:
+  titulo: "¿Enojo? ¡Tres pisotones de trueno! ⛈️ #Shorts"
+  etiquetas: [enojo niños, frustración para niños, emociones para niños, El Valle de Tilo]
+  descripcion: |
+    Cuando el enojo se siente como un trueno en la panza, lo sacamos por los pies. ¡Uno, dos y tres!
+    Voces generadas con Kokoro-82M (Apache 2.0).

@@ -1,0 +1,195 @@
+# Episodio 3 · paciencia: esperar haciendo algo, mirar cambios pequeños. Participación: cantar, buscar diferencias, contar días.
+id: ep03
+titulo: Tilo no sabe esperar
+semilla: 57
+pausa_base: .5
+vel_base: .93
+escenas:
+- {tipo: titulo, fondo: rio, hora: dia}
+
+- fondo: rio
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0}
+    tilo: {x: -300, y: 360, cara: feliz}
+    pampa: {x: 330, y: 360, cara: feliz}
+    chispa: {x: 1200, y: 60}
+    maceta: {x: 20, y: 400, op: 0, frente: 1}
+    semilla: {x: -64, y: 182, op: 0, frente: 1, s: 1.4}
+    regadera: {x: 175, y: 400, op: 0, frente: 1, s: .8}
+  pasos:
+  - {de: narrador, di: "Una mañana, junto al río, Tilo encontró un tesoro muy, muy chiquito.", antes: .3, set: {mundo: {cx: -200, cy: 40, z: 1.35, dur: 4}}}
+  - {de: tilo, di: "¡Miren! ¡Una semilla! ¿Qué tendrá adentro?", sfx: pop, set: {semilla: {op: 1, dur: .2}, tilo: {gesto: senalar, cara: sorpresa}}}
+  - {de: chispa, di: "¿Un caramelo? ¿Un botón? ¿Un elefante?", sfx: fiu, set: {chispa: {x: 10, y: 20, dur: .8, cara: risa, gesto: festejo}, mundo: {cx: 0, cy: 10, z: 1.12, dur: .8}}}
+  - {de: pampa, di: "Adentro hay una planta, dormida. Si la cuidamos, se despierta.", set: {chispa: {gesto: reposo, cara: feliz}, pampa: {gesto: explicar}}}
+  - {de: tilo, di: "¡Quiero verla! ¡Ya, ya, ya!", set: {tilo: {gesto: festejo, cara: risa, salto: 1}, semilla: {x: -100, y: 95}}}
+  - {de: pampa, di: "Primero, la tierra. Después, la semilla. Y al final, un poquito de agua.", set: {tilo: {salto: 0, gesto: reposo}, semilla: {x: -140, y: 300}, maceta: {op: 1, dur: .3}, mundo: {cx: 60, cy: 80, z: 1.35, dur: .9}}}
+  - {espera: 1.0, sfx: pop, set: {semilla: {x: 20, y: 335, dur: .6}}}
+  - {de: chispa, di: "¡Buenas noches, semilla!", set: {semilla: {op: 0, dur: .4}, regadera: {op: 1, dur: .3}, chispa: {gesto: saludar}}}
+  - {espera: 1.6, sfx: gota, set: {regadera: {rot: .5, dur: .6}}}
+  - {de: tilo, di: "¡Listo! ¿Ya creció?", set: {regadera: {op: 0, dur: .3}, tilo: {x: -200, gesto: explicar, cara: feliz, dur: .6}}, pausa: .8}
+  - {de: tilo, di: "¿Y ahora?", pausa: .8}
+  - {de: tilo, di: "¿Y ahora?", set: {tilo: {cara: pensar}, pampa: {cara: sorpresa}}, pausa: .8}
+  - {de: tilo, di: "¿Y ahora, ahora, ahora?", set: {tilo: {gesto: festejo}}, pausa: .6}
+  - {de: pampa, di: "Tilo. Pasaron tres segundos.", set: {pampa: {cara: normal, gesto: reposo}, chispa: {cara: risa, gesto: reposo}}, pausa: .6}
+
+- fondo: rio
+  hora: dia
+  musica: duda
+  inicio:
+    mundo: {cx: 0, cy: 30, z: 1.12}
+    maceta: {x: 0, y: 400, frente: 1}
+    tilo: {x: -260, y: 360, cara: pensar, gesto: pensar}
+    chispa: {x: 330, y: 110, cara: normal}
+    regadera: {x: 170, y: 400, op: 0, frente: 1, s: .8}
+  pasos:
+  - {de: tilo, di: "Ya sé. ¡La voy a ayudar a crecer rápido!", antes: .3, set: {tilo: {cara: feliz, gesto: festejo}}}
+  - {de: tilo, di: "Plan uno. ¡La voy a estirar!", set: {tilo: {gesto: explicar}}}
+  - {de: tilo, di: "¡Crece, crece, crece!", set: {tilo: {temblor: 1, gesto: festejo, x: -130, dur: .4}, mundo: {cx: -60, cy: 90, z: 1.5, dur: .6}}, pausa: .5}
+  - {de: chispa, di: "No hay nada de donde tirar.", set: {tilo: {temblor: 0, cara: triste, gesto: reposo}}}
+  - {de: tilo, di: "Plan dos. ¡Mucha, mucha, mucha agua!", set: {tilo: {cara: feliz}, regadera: {op: 1, dur: .2}, mundo: {cx: 0, cy: 50, z: 1.2, dur: .7}}}
+  - {de: chispa, di: "¡Alto! ¡Eso ya es una piscina! Las semillas no nadan.", sfx: boing, set: {regadera: {op: 0, dur: .3}, chispa: {cara: sorpresa, gesto: festejo, x: 200, dur: .3}, tilo: {cara: sorpresa}}}
+  - {de: tilo, di: "Plan tres. Mirarla sin parpadear. Así.", set: {chispa: {gesto: reposo, cara: normal, x: 330}, tilo: {cara: pensar, gesto: reposo}, mundo: {cx: -70, cy: 80, z: 1.6, dur: .8}}, pausa: 1.6}
+  - {de: tilo, di: "¡Ay! ¡Parpadeé! ¡Esperar es muy difícil!", set: {tilo: {cara: triste, gesto: panza}, mundo: {cx: 0, cy: 30, z: 1.12, dur: .8}}}
+  - {de: tilo, di: "Plan cuatro. Voy a cavar, para ver si ya despertó.", set: {tilo: {cara: pensar, gesto: explicar, x: -170, dur: .7}, mundo: {cx: -40, cy: 70, z: 1.4, dur: .8}}}
+  - {de: chispa, di: "¡Espera, Tilo! Si la sacas de la tierra, se le termina el sueño.", set: {chispa: {x: 170, y: 90, dur: .5, cara: nervios, gesto: festejo}, tilo: {cara: sorpresa}}}
+  - {de: tilo, di: "Uy. Perdón, semilla. Shhh. Sigue durmiendo.", set: {tilo: {cara: triste, gesto: saludar, x: -260, dur: .6}, chispa: {cara: calma, gesto: reposo, x: 330}, mundo: {cx: -60, cy: 60, z: 1.3, dur: .8}}, pausa: .6}
+  - {de: chispa, di: "Es difícil, sí. A mí se me hacen cosquillas en las alas cuando espero.", set: {chispa: {cara: calma, gesto: panza}}, pausa: .7}
+
+- fondo: rio
+  hora: atardecer
+  musica: calma
+  inicio:
+    mundo: {cx: 0, cy: 20, z: 1.05}
+    maceta: {x: 0, y: 410, frente: 1}
+    tilo: {x: -300, y: 360, cara: triste}
+    pampa: {x: 290, y: 360, cara: feliz}
+    chispa: {x: 20, y: 40, cara: normal, luz: .6}
+    tambor: {x: 170, y: 420, op: 0, frente: 1, s: .8}
+  pasos:
+  - {de: tilo, di: "Pampa, ¿tú cómo haces para esperar?", antes: .3}
+  - {de: pampa, di: "Yo no espero quieta. Yo espero haciendo algo. Y cada día, busco un cambio pequeñito.", set: {pampa: {gesto: explicar}, mundo: {cx: 120, cy: 60, z: 1.4, dur: .9}}}
+  - {de: tilo, di: "¿Como qué?", set: {tilo: {cara: normal, gesto: pensar}}}
+  - {de: pampa, di: "Como un canto para esperar. ¿Lo hacemos juntos? Yo digo, y tú repites.", sfx: pop, set: {tambor: {op: 1, dur: .3}, pampa: {gesto: festejo}, tilo: {cara: feliz, gesto: reposo}, mundo: {cx: 0, cy: 20, z: 1.1, dur: .8}}}
+  - {de: pampa, di: "Pasito a pasito. ¡Crece despacito!", sfx: tambor, set: {pampa: {salto: .4}}, pausa: .3}
+  - {espera: 2.6, sfx: tambor, set: {tilo: {salto: .5, cara: risa}, chispa: {salto: .5, cara: risa}}}
+  - {de: chispa, di: "Riego, canto y juego. ¡Y lo miro luego!", sfx: tambor, pausa: .3}
+  - {espera: 2.6, sfx: tambor}
+  - {de: tilo, di: "¡Me gustó! ¡Todo junto!", set: {tilo: {gesto: festejo}}}
+  - {de: tilo, di: "Pasito a pasito. ¡Crece despacito! Riego, canto y juego. ¡Y lo miro luego!", sfx: tambor, set: {tilo: {salto: .8}, pampa: {salto: .8, cara: risa}, chispa: {gesto: festejo}}, pausa: .8}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0}
+    tilo: {x: 0, y: 360, cara: feliz}
+    pampa: {x: 330, y: 360, cara: feliz}
+    chispa: {x: -330, y: 120, cara: feliz}
+  pasos:
+  - {de: narrador, di: "El primer día, regaron un poquito. Y después jugaron a las escondidas.", antes: .3, numero: 1, sfx: pop, set: {mundo: {z: 1.12, cy: 20, dur: 4}}}
+  - {de: tilo, di: "¡Yo cuento! Cuenta conmigo. ¡Uno, dos, tres, cuatro, cinco!", set: {tilo: {cara: calma, gesto: panza}}, pausa: .2}
+  - {espera: 1.2, sfx: pasos, set: {pampa: {x: 700, bola: 1, y: 330, s: .8, dur: 1}, chispa: {x: -640, y: 20, s: .55, dur: 1}, mundo: {z: 1.0, cy: 0, dur: .8}}}
+  - {de: tilo, di: "¡Allá voy! Mmm. ¿Tú los ves? ¿Dónde están?", set: {tilo: {cara: pensar, gesto: pensar}}}
+  - {adivina: 4.0}
+  - {de: tilo, di: "¡Esa piedra violeta tiene orejas! ¡Pampa!", sfx: boing, set: {tilo: {x: 260, dur: .9, cara: risa, gesto: senalar}, mundo: {cx: 330, cy: 30, z: 1.25, dur: .9}}}
+  - {de: pampa, di: "¡Me encontraste! Nadie esconde estas orejas.", set: {pampa: {bola: 0, dur: .3, x: 600, y: 360, s: 1, cara: risa, gesto: festejo}}}
+  - {de: tilo, di: "¡Y esa luz entre los árboles es Chispa!", set: {tilo: {gesto: senalar_izq}, mundo: {cx: -200, cy: 0, z: 1.05, dur: 1}}}
+  - {de: chispa, di: "¡Es muy difícil esconderse cuando uno brilla!", sfx: brillo, set: {chispa: {x: -330, y: 80, s: 1, dur: .9, cara: risa, gesto: festejo}}, pausa: .5}
+  - {de: tilo, di: "¡La semilla! ¡Me olvidé de preguntar si ya creció!", set: {tilo: {x: 0, dur: .8, cara: sorpresa, gesto: festejo}, chispa: {gesto: reposo}, mundo: {cx: 0, cy: 20, z: 1.15, dur: .8}}}
+  - {de: pampa, di: "¿Ves? Esperaste un montón, y ni te diste cuenta.", set: {pampa: {x: 330, dur: .8, cara: feliz, gesto: explicar}, tilo: {cara: feliz, gesto: reposo}}, pausa: .7}
+
+- fondo: rio
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0}
+    tilo: {x: -330, y: 370, cara: feliz}
+    pampa: {x: 0, y: 370, cara: feliz}
+    chispa: {x: 330, y: 100, cara: feliz}
+    barco: {x: -260, y: 292, op: 0}
+  pasos:
+  - {de: narrador, di: "El segundo día, regaron un poquito. Y después hicieron un barco con una hoja.", antes: .3, numero: 2, sfx: pop, set: {barco: {op: 1, dur: .4}, mundo: {z: 1.1, cy: 20, dur: 4}}}
+  - {de: pampa, di: "Se llama Capitán Hojita. ¿Cruzará todo el río?", set: {pampa: {gesto: explicar}}}
+  - {de: tilo, di: "¡Vamos, Capitán Hojita! ¡Ayúdanos a soplar!", set: {tilo: {gesto: festejo, cara: risa}, pampa: {gesto: reposo}}}
+  - {espera: 3.4, sfx: soplar, set: {barco: {x: 160, dur: 3.2}, tilo: {pecho: 1, dur: .4}, chispa: {gesto: festejo}, mundo: {cx: 60, dur: 3}}}
+  - {de: chispa, di: "¡Despacito, despacito, va llegando!", set: {tilo: {pecho: 0}, barco: {x: 330, dur: 2.5}, chispa: {cara: risa}}}
+  - {de: tilo, di: "¡Llegó! No fue rápido, pero fue divertido.", sfx: brillo, brillos: chispa, set: {barco: {x: 430, dur: 1.4}, tilo: {gesto: festejo, salto: 1}, pampa: {cara: risa, gesto: festejo}}}
+  - {de: pampa, di: "Como la semilla, Tilo.", set: {tilo: {salto: 0, cara: sorpresa, gesto: reposo}, pampa: {cara: calma, gesto: reposo}, mundo: {cx: -80, cy: 60, z: 1.35, dur: .9}}}
+  - {de: tilo, di: "Ah, claro. Como la semilla.", set: {tilo: {cara: calma}}, pausa: .9}
+
+- fondo: rio
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: 40, z: 1.15}
+    maceta: {x: 0, y: 410, frente: 1}
+    brote: {x: 0, y: 345, op: 0, s: .5, frente: 1}
+    tilo: {x: -290, y: 360, cara: feliz}
+    pampa: {x: 300, y: 360, cara: feliz}
+    chispa: {x: 30, y: 20, cara: feliz}
+  pasos:
+  - {de: narrador, di: "Y el tercer día, Tilo llegó sin correr. Se sentó, y miró con mucha atención.", antes: .3, numero: 3, sfx: pop, set: {mundo: {cy: 70, z: 1.3, dur: 4}}}
+  - {de: tilo, di: "Buenos días, semilla. Hoy no te voy a apurar.", set: {tilo: {cara: calma, gesto: saludar}}, pausa: .5}
+  - {de: tilo, di: "La tierra huele rico. Hay una hormiguita. Y el sol está tibio.", set: {tilo: {gesto: panza}}, pausa: .6}
+  - {de: tilo, di: "Esperen. Algo es diferente. ¿Tú ves qué cambió?", set: {brote: {op: 1, dur: .3}, tilo: {cara: sorpresa, gesto: pensar}, mundo: {cx: 0, cy: 100, z: 1.5, dur: 1}}}
+  - {adivina: 3.8}
+  - {de: tilo, di: "¡Una puntita verde! ¡Se despertó!", sfx: brillo, brillos: tilo, set: {brote: {s: .9, dur: 1}, tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: risa, gesto: festejo}, chispa: {cara: risa, gesto: festejo}, mundo: {cx: 0, cy: 50, z: 1.2, dur: .8}}, pausa: .7}
+
+- fondo: rio
+  hora: atardecer
+  musica: magica
+  inicio:
+    mundo: {cx: 0, cy: 50, z: 1.2}
+    maceta: {x: 0, y: 410, frente: 1}
+    brote: {x: 0, y: 345, s: 1.1, frente: 1}
+    rana: {x: 1100, y: 400, s: .9, frente: 1}
+    tilo: {x: -240, y: 360, cara: feliz}
+    pampa: {x: 290, y: 360, cara: feliz}
+    chispa: {x: 170, y: 10, cara: feliz}
+  pasos:
+  - {de: chispa, di: "Tilo, mira. ¡Se parece a ti!", antes: .4, set: {chispa: {gesto: senalar_izq}, mundo: {cx: -100, cy: 40, z: 1.45, dur: 1}}}
+  - {de: tilo, di: "¿A mí? ¿Yo también fui chiquito, y dormido?", set: {tilo: {cara: sorpresa}, chispa: {gesto: reposo}}}
+  - {de: pampa, di: "Todos fuimos chiquitos. Y todos crecimos despacito.", set: {pampa: {cara: calma}, mundo: {cx: 0, cy: 40, z: 1.25, dur: .9}}}
+  - {de: tilo, di: "¿Y mañana va a ser un árbol?", set: {tilo: {cara: feliz, gesto: explicar}}}
+  - {de: pampa, di: "Mañana, no. Un día, sí. ¿Cantamos nuestro canto?", set: {pampa: {cara: risa, gesto: festejo}}}
+  - {de: tilo, di: "Pasito a pasito, crece despacito. Riego, canto y juego, y lo miro luego.", sfx: tambor, set: {tilo: {salto: .5, cara: risa, gesto: festejo}, pampa: {salto: .5}, chispa: {gesto: festejo, cara: risa}}, pausa: .8}
+  - {de: tilo, di: "Hola, plantita. No te apures. Yo te espero.", set: {pampa: {salto: 0, gesto: reposo, cara: feliz}, chispa: {gesto: reposo, cara: feliz}, tilo: {salto: 0, cara: calma, gesto: saludar}, mundo: {cx: -120, cy: 90, z: 1.6, dur: 1.2}}, pausa: .9}
+  - {espera: 1.4, sfx: rana, set: {rana: {x: 480, dur: .9}, tilo: {cara: sorpresa, gesto: reposo}, mundo: {cx: 180, cy: 60, z: 1.2, dur: .9}}}
+  - {de: chispa, di: "La rana pregunta si la planta ya tiene flores.", set: {chispa: {cara: risa, gesto: explicar}}}
+  - {de: tilo, di: "¿Flores? No, rana. Pasaron tres segundos.", set: {tilo: {cara: feliz, gesto: explicar}, pampa: {cara: sorpresa}, chispa: {gesto: reposo}}}
+  - {de: pampa, di: "¡Tilo! ¡Eso lo digo yo!", set: {pampa: {cara: risa, gesto: festejo}}, pausa: .7}
+  - {de: tilo, di: "Ven, rana. Te enseño a esperar. Primero, buscamos algo divertido para hacer.", set: {tilo: {gesto: saludar}, pampa: {gesto: reposo}}}
+  - {de: chispa, di: "¿Qué hacemos hoy? ¿Tú qué elegirías? ¿Saltar, o cantar?", set: {chispa: {gesto: festejo}, mundo: {cx: 60, cy: 20, z: 1.1, dur: .8}}}
+  - {adivina: 3.8}
+  - {de: tilo, di: "¡Las dos cosas!", sfx: brillo, brillos: tilo, set: {tilo: {salto: 1, gesto: festejo, cara: risa}, pampa: {salto: 1, cara: risa, gesto: festejo}, rana: {y: 385, dur: .3}}}
+  - {espera: 2.0, sfx: tambor}
+  - {de: narrador, di: "Tilo todavía pregunta: ¿Y ahora? Pero ahora sabe que, mientras algo crece, también se puede cantar.", set: {pampa: {salto: 0, gesto: reposo, cara: feliz}, chispa: {gesto: reposo}, tilo: {salto: 0, gesto: reposo, cara: feliz}, mundo: {cx: 0, cy: 10, z: 1.05, dur: 5}}}
+  - {de: tilo, di: "¿Y tú? ¿Qué haces cuando te toca esperar? Cuéntaselo a alguien en casa.", set: {tilo: {gesto: explicar}, mundo: {cx: -200, cy: 60, z: 1.45, dur: .9}}, pausa: .7}
+
+- {tipo: final, fondo: rio, hora: atardecer, texto: "¡Hasta la próxima!"}
+
+miniatura:
+  fondo: rio
+  hora: dia
+  texto: "¿Ya creció?"
+  tx: 960
+  ty: 190
+  objetos:
+    maceta: {x: 90, y: 490, s: 1.9, frente: 1}
+    brote: {x: 90, y: 362, s: 1.7, frente: 1}
+  personajes:
+    tilo: {x: -330, y: 500, s: 1.65, cara: sorpresa, gesto: festejo}
+    pampa: {x: 590, y: 500, s: 1.35, cara: risa}
+
+youtube:
+  titulo: "Tilo no sabe esperar 🌱 Cuento sobre la paciencia | El Valle de Tilo"
+  etiquetas: [cuentos infantiles, paciencia para niños, aprender a esperar, plantas para niños, emociones para niños, preescolar, El Valle de Tilo]
+  descripcion: |
+    Tilo plantó una semilla y quiere que crezca... ¡ya, ya, ya! ¿Qué se puede hacer mientras esperamos?
+
+    🌱 Para familias: hay un canto para esperar y un juego de descubrir qué cambió. Pueden plantar una semilla en casa y mirarla cada día.
+
+    Edad sugerida: 3 a 6 años.
+    Personajes, historia, animación y música originales. Voces generadas con Kokoro-82M (Apache 2.0).

@@ -17,7 +17,7 @@ Todo corre en esta carpeta: guion YAML -> voces -> animación -> música -> vide
 Plan: 1 episodio de 5 a 7 min (martes) + 2 Shorts (jueves y sábado) por semana, y 1 compilado de 15 a 20 min por mes. Detalle en TANDA_SEMANAL.md. Si no alcanza el tiempo, entregar menos videos, nunca peores.
 
 ## Biblia de la serie
-Edad: 3 a 6. Español latino neutro ("tú"). Duración: 5 a 7 min (orientativo: 550 a 800 palabras más juego y acción; medir con --cuadros, que informa la duración real).
+Edad: 3 a 6. Español latino neutro ("tú"). Duración: 5 a 7 min (orientativo: unas 600 palabras, 7 escenas y 3 o 4 momentos de juego dan 5 min; medir con --cuadros, que informa la duración real).
 - **Tilo** (él): brotecito naranja, curioso e impulsivo. Propone la primera idea, que suele fallar de forma graciosa. El brote de su cabeza se mueve con el ánimo.
 - **Pampa** (ella): mulita con anteojos, planificadora y serena. Hace listas. Si se pone nerviosa se hace bolita. No da sermones: cuenta lo que le pasa a ella.
 - **Chispa** (ella): luciérnaga veloz y sensible. Su luz muestra lo que siente (`luz` 0 a 1).
@@ -35,7 +35,11 @@ Episodios hechos: ep01 La luz de Chispa (nervios, respirar). Ideas: ep02 El plan
 - Personaje: `x` (-480 a 480), `y` (360 = suelo; Chispa vuela de 0 a 200), `s`, `cara`, `gesto`, `luz`, `bola` (Pampa), `salto`, `temblor`, `vueltas`, `mareo`. Separar al menos 330 en x.
 - Mundo: `cx, cy, z` (cámara; 1 = plano general, 1.45 = medio, 1.75 = primer plano) y `luces` (0 a 7, solo `arbol`).
 - Caras: normal feliz risa sorpresa triste nervios pensar calma mareo. Gestos: reposo saludar festejo pensar panza explicar senalar senalar_izq flor diente.
-- Fondos: pradera arbol rio × dia atardecer noche. Música: alegre duda calma magica. Sfx: pop brillo apagar boing fiu giro farol.
+- Participación: `numero: 1` muestra un número grande; `{adivina: 3.8}` muestra un `?` con reloj y deja responder.
+- Objetos (en `inicio` y `set`, como un personaje; `op` 0/1 los oculta o muestra, `frente: 1` los pone delante): manta canasta lista_mojada nube charco carpa rana tambor semilla brote maceta regadera sombra_gigante oso linterna torre bloques barco.
+- Mundo, además: `lluvia` 0/1, `arcoiris` 0/1, `sacude` 0 a 1.6.
+- Ritmo del episodio: `pausa_base` (.5) y `vel_base` (.93) dan un tono más tranquilo.
+- Fondos: pradera arbol rio casa × dia atardecer noche gris. Música: alegre duda calma magica. Sfx: pop brillo apagar boing fiu giro farol gota trueno pisoton rana tambor pasos soplar. Ambiente: grillos lluvia.
 - Escenas especiales: `tipo: titulo` y `tipo: final` (con `texto`). Vertical: `vertical: true`, `z` cercano a .86 y x entre -205 y 205 con `s` cercano a .75.
 Cada 5 o 6 episodios, sumar un fondo o un objeto nuevo en `motor/fondos.py` para que la serie crezca.
 

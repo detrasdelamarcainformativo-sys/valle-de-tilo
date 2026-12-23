@@ -1,0 +1,213 @@
+# Episodio 2 · frustración -> sacar el "trueno" con pisotones y armar un plan B. Participación: contar, pisar, adivinar.
+id: ep02
+titulo: El plan de Pampa se moja
+semilla: 32
+escenas:
+- {tipo: titulo, fondo: pradera, hora: dia}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: -10, z: 1.0}
+    pampa: {x: 60, y: 360, cara: feliz, gesto: explicar}
+    tilo: {x: -900, y: 360, cara: feliz}
+    chispa: {x: 1200, y: 40}
+    manta: {x: 60, y: 440, op: 0}
+    canasta: {x: 330, y: 400, op: 0, frente: 1}
+    nube: {x: 1500, y: -300, s: 1.05}
+  pasos:
+  - {de: narrador, di: "Pampa tenía un plan. Y cuando Pampa tiene un plan, tiene también una lista.", antes: .3, set: {mundo: {z: 1.3, cy: 40, cx: 60, dur: 4}}}
+  - {de: pampa, di: "¡Hoy es el gran picnic! Lo pensé toda la semana. ¿Me ayudas a revisar mi lista?", set: {pampa: {gesto: saludar}}}
+  - {de: pampa, di: "Uno. ¡La manta!", numero: 1, sfx: pop, set: {pampa: {gesto: explicar}, manta: {op: 1, dur: .3}, mundo: {z: 1.12, cy: 20, dur: .8}}}
+  - {de: pampa, di: "Dos. ¡La canasta!", numero: 2, sfx: pop, set: {canasta: {op: 1, dur: .3}, pampa: {gesto: senalar}}}
+  - {de: pampa, di: "Y tres. ¡El sol! Bien redondo y bien amarillo.", numero: 3, sfx: brillo, set: {pampa: {gesto: senalar_izq, cara: risa}, mundo: {cx: -200, cy: -120, z: 1.0, dur: 1}}}
+  - {de: tilo, di: "¡Llegué! ¿Ya comemos? ¿Y ahora? ¿Y ahora?", sfx: pasos, set: {tilo: {x: -330, dur: 1, salto: .6, gesto: festejo}, pampa: {gesto: reposo, cara: feliz}, mundo: {cx: -60, cy: 20, z: 1.12, dur: .9}}}
+  - {de: pampa, di: "Todavía no, Tilo. Primero, sentarse. Después, cantar. Y a las cuatro en punto, comer.", set: {tilo: {salto: 0, gesto: reposo, cara: normal}, pampa: {gesto: explicar}}}
+  - {de: tilo, di: "¿A las cuatro? Mi panza no sabe leer la hora.", set: {tilo: {gesto: panza, cara: triste}, mundo: {cx: -250, cy: 60, z: 1.5, dur: .8}}}
+  - {de: chispa, di: "¡Traje servilletas! ¡Y se me volaron todas!", sfx: fiu, set: {chispa: {x: 480, y: 120, dur: .8, cara: risa, gesto: festejo}, tilo: {gesto: reposo, cara: feliz}, mundo: {cx: 120, cy: 10, z: 1.1, dur: .7}}}
+  - {de: pampa, di: "No importa. Tenemos manta, canasta y sol. ¡Mi plan es perfecto!", set: {pampa: {cara: risa, gesto: festejo}, chispa: {gesto: reposo, cara: feliz}}}
+  - {espera: 2.0, sfx: fiu, set: {nube: {x: 130, dur: 1.8}, mundo: {cx: 60, cy: -80, z: 1.0, dur: 1.2}, tilo: {cara: sorpresa}, chispa: {cara: sorpresa}, pampa: {gesto: reposo}}}
+  - {espera: 1.0, sfx: gota, set: {pampa: {cara: sorpresa}}}
+  - {de: tilo, di: "Pampa. Te cayó algo en la nariz.", set: {tilo: {gesto: senalar}, mundo: {cx: 0, cy: 20, z: 1.25, dur: .8}}}
+  - {de: pampa, di: "No, no, no. La lluvia no está en mi lista.", antes: .2, sfx: gota, set: {pampa: {cara: nervios, gesto: explicar}, tilo: {gesto: reposo}}, pausa: .6}
+
+- fondo: pradera
+  hora: gris
+  musica: duda
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: -40, z: 1.0, lluvia: 1}
+    pampa: {x: 40, y: 360, cara: triste}
+    tilo: {x: -380, y: 360, cara: pensar, gesto: pensar}
+    chispa: {x: 440, y: 130, cara: pensar}
+    manta: {x: 60, y: 440}
+    nube: {x: 100, y: -330, s: 1.15}
+    lista_mojada: {x: 0, y: 0, op: 0, frente: 1}
+  pasos:
+  - {de: tilo, di: "¡Tengo una idea! Voy a soplar la nube. ¡Bien fuerte!", antes: .4, set: {tilo: {cara: feliz, gesto: explicar}, mundo: {z: 1.12, dur: 2}}}
+  - {espera: 1.6, sfx: soplar, set: {tilo: {cara: pensar, gesto: panza, pecho: 1, dur: .5}, nube: {x: 190, dur: 1.4}}}
+  - {de: tilo, di: "¡Aaa... achís!", sfx: boing, set: {tilo: {pecho: 0, cara: sorpresa, dur: .2}, nube: {x: 70, dur: .7}}}
+  - {de: chispa, di: "¡Volvió! Creo que le caes bien.", set: {chispa: {cara: risa}, tilo: {cara: triste}}}
+  - {de: chispa, di: "Déjame a mí. Señora nube, ¿podría llover en otro lado? ¿Por favor?", set: {chispa: {x: 330, y: 30, dur: .8, cara: normal, gesto: explicar}, mundo: {cx: 200, cy: -130, z: 1.25, dur: .9}}}
+  - {espera: 1.6, sfx: trueno, set: {mundo: {sacude: .5, dur: .1}, chispa: {cara: sorpresa, gesto: festejo}, pampa: {cara: sorpresa}, tilo: {cara: sorpresa}}}
+  - {de: chispa, di: "Dijo que no.", set: {chispa: {cara: mareo, gesto: reposo, x: 440, y: 130}, mundo: {sacude: 0, cx: 0, cy: -20, z: 1.1, dur: .5}}, pausa: .5}
+  - {de: pampa, di: "¡Rápido! Si comemos muy, muy rápido, la lluvia no se da cuenta.", set: {pampa: {cara: nervios, gesto: explicar}, tilo: {cara: feliz}, chispa: {cara: normal}, mundo: {cx: 0, cy: 40, z: 1.25, dur: .7}}}
+  - {de: tilo, di: "¡Listo! Mi pan ahora es sopa.", antes: .5, sfx: gota, set: {tilo: {cara: mareo, gesto: panza}, pampa: {cara: sorpresa, gesto: reposo}}, pausa: .6}
+  - {de: pampa, di: "Mi manta está mojada. Mi lista está mojada. ¡Mi plan está mojado!", set: {pampa: {cara: triste, gesto: explicar}, lista_mojada: {x: 175, y: 330, op: 1, dur: .3}, mundo: {cx: 40, cy: 60, z: 1.55, dur: .9}}}
+  - {de: pampa, di: "¡Ya no quiero picnic! ¡Ya no quiero nada!", set: {pampa: {cara: triste, gesto: panza, temblor: .6}}}
+  - {espera: 1.4, sfx: boing, set: {pampa: {bola: 1, temblor: 0, dur: .35}, lista_mojada: {op: 0}}}
+  - {de: tilo, di: "Pampa se hizo bolita.", set: {tilo: {cara: triste, gesto: reposo}, chispa: {cara: triste}, mundo: {cx: 0, cy: 20, z: 1.12, dur: .8}}}
+  - {de: chispa, di: "Entonces no hace falta apurarla. Vamos adentro, los tres juntos.", set: {chispa: {cara: calma, x: 330, y: 160, dur: .8}, tilo: {cara: calma}}, pausa: .7}
+
+- fondo: casa
+  hora: gris
+  musica: calma
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0, lluvia: 1}
+    pampa: {x: 0, y: 380, bola: 1}
+    tilo: {x: -390, y: 370, cara: calma}
+    chispa: {x: 390, y: 170, cara: calma}
+  pasos:
+  - {de: narrador, di: "En la casa de Pampa, la lluvia hacía plin, plin en la ventana. Tilo y Chispa esperaron, sin decir nada.", antes: .4, set: {mundo: {z: 1.2, cy: 50, dur: 6}}}
+  - {de: pampa, di: "Sigo enojada.", antes: .8, set: {mundo: {z: 1.6, cy: 110, dur: 1}}}
+  - {de: tilo, di: "Está bien. ¿Dónde sientes el enojo?", set: {tilo: {cara: normal}, mundo: {cx: -120, cy: 70, z: 1.35, dur: .8}}}
+  - {de: pampa, di: "Aquí. Como un trueno que no puede salir.", antes: .4, sfx: pop, set: {pampa: {bola: 0, dur: .35, cara: triste, gesto: panza}}}
+  - {de: chispa, di: "¡Entonces hay que sacarlo! ¿Cómo sale un trueno?", set: {chispa: {cara: feliz, gesto: explicar}, mundo: {cx: 60, cy: 30, z: 1.15, dur: .8}}}
+  - {de: tilo, di: "¡Con los pies! ¡Pisotones de trueno! Tú también. Ponte de pie, y pisa con nosotros.", set: {tilo: {cara: feliz, gesto: festejo}, chispa: {gesto: reposo}, mundo: {cx: 0, cy: 20, z: 1.05, dur: .8}}}
+  - {de: tilo, di: "¿Listos?", set: {tilo: {gesto: saludar}}, pausa: .7}
+  - {de: tilo, di: "¡Uno!", numero: 1, sfx: pisoton, set: {tilo: {salto: 1, gesto: festejo}, pampa: {salto: 1, cara: pensar, gesto: reposo}, chispa: {salto: .7}, mundo: {sacude: 1, dur: .05}}}
+  - {espera: .7, set: {mundo: {sacude: 0, dur: .3}}}
+  - {de: tilo, di: "¡Dos!", numero: 2, sfx: pisoton, set: {mundo: {sacude: 1.2, dur: .05}}}
+  - {espera: .7, set: {mundo: {sacude: 0, dur: .3}}}
+  - {de: tilo, di: "¡Y tres!", numero: 3, sfx: trueno, set: {mundo: {sacude: 1.6, dur: .05}, pampa: {gesto: festejo}}}
+  - {espera: 1.3, set: {mundo: {sacude: 0, dur: .6}, tilo: {salto: 0, gesto: reposo}, pampa: {salto: 0, cara: sorpresa, gesto: reposo}, chispa: {salto: 0}}}
+  - {de: pampa, di: "Oh. Ahora el trueno es chiquitito.", set: {pampa: {cara: normal, gesto: panza}, mundo: {cx: 0, cy: 70, z: 1.5, dur: 1}}}
+  - {de: pampa, di: "Todavía estoy triste por mi picnic. Pero ya puedo pensar.", set: {pampa: {cara: normal, gesto: pensar}}}
+  - {de: chispa, di: "¿Hacemos otra lista? ¡Una lista de lo que sí tenemos!", set: {chispa: {cara: feliz, gesto: festejo}, mundo: {cx: 90, cy: 30, z: 1.2, dur: .8}}}
+  - {de: pampa, di: "Un plan B. ¡Me gustan los planes con letras!", set: {pampa: {cara: risa, gesto: festejo}, chispa: {gesto: reposo}}, pausa: .7}
+
+- fondo: casa
+  hora: gris
+  musica: alegre
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: 10, z: 1.05, lluvia: 1}
+    pampa: {x: 0, y: 370, cara: feliz, gesto: explicar}
+    tilo: {x: -400, y: 370, cara: feliz}
+    chispa: {x: 400, y: 160, cara: feliz, luz: .5}
+    manta: {x: 0, y: 450, op: 0}
+    canasta: {x: 235, y: 430, op: 0, frente: 1}
+    carpa: {x: 0, y: 385, s: .05, op: 0}
+  pasos:
+  - {de: pampa, di: "A ver. ¿Manta seca?", antes: .3}
+  - {de: tilo, di: "¡Aquí está!", sfx: pop, set: {tilo: {gesto: senalar}, manta: {op: 1, dur: .3}}}
+  - {de: pampa, di: "¿Canasta?", set: {tilo: {gesto: reposo}}}
+  - {de: chispa, di: "¡Aquí está!", sfx: pop, set: {chispa: {gesto: senalar_izq}, canasta: {op: 1, dur: .3}}}
+  - {de: pampa, di: "Falta el sol. Mmm. Algo que brille, aquí adentro. ¿Tú sabes quién puede ser nuestro sol?", set: {chispa: {gesto: reposo}, pampa: {gesto: pensar, cara: pensar}, mundo: {cx: 0, cy: 30, z: 1.2, dur: 1}}}
+  - {adivina: 3.8, set: {tilo: {cara: pensar, gesto: pensar}}}
+  - {de: tilo, di: "¡Chispa! ¡Chispa puede ser el sol!", sfx: brillo, set: {tilo: {cara: risa, gesto: festejo, salto: 1}, pampa: {cara: sorpresa, gesto: reposo}}}
+  - {de: chispa, di: "¿Yo? ¿El sol? ¡Voy a brillar redondo y amarillo!", brillos: chispa, set: {chispa: {luz: 1, cara: risa, gesto: festejo, vueltas: 1, x: 250, y: -20, dur: 1}, tilo: {salto: 0}, mundo: {cx: 180, cy: -60, z: 1.35, dur: .9}}}
+  - {de: pampa, di: "Tenemos manta, canasta y sol. Ahora nos falta un lugar especial.", set: {tilo: {gesto: reposo, cara: feliz}, pampa: {cara: pensar, gesto: pensar}, chispa: {gesto: reposo, x: 400, y: 130, dur: .8}, mundo: {cx: 0, cy: 20, z: 1.12, dur: .9}}}
+  - {de: tilo, di: "¡Una cueva! ¡Un castillo! ¡Un barco!", set: {tilo: {cara: risa, gesto: festejo, salto: 1}}}
+  - {de: pampa, di: "¿Y si lo hacemos con sábanas?", set: {tilo: {salto: 0, cara: sorpresa, gesto: reposo}, pampa: {cara: feliz, gesto: explicar}}, pausa: .5}
+  - {espera: 1.0, sfx: fiu, set: {carpa: {op: 1, dur: .1}, mundo: {cx: 0, cy: 0, z: 1.0, dur: .8}}}
+  - {espera: 1.0, sfx: boing, set: {carpa: {s: .45, dur: .3}, tilo: {cara: sorpresa}}}
+  - {de: chispa, di: "Se cayó. Parece un panqueque.", set: {chispa: {cara: risa}}}
+  - {de: pampa, di: "No pasa nada. Probamos otra vez. Yo sostengo aquí, tú allá, y Chispa arriba.", set: {pampa: {gesto: senalar}, tilo: {gesto: festejo, cara: feliz}, chispa: {x: 120, y: -190, dur: 1, cara: feliz, gesto: festejo}}}
+  - {de: tilo, di: "¡Ayúdanos! Levanta los brazos bien alto. ¡Arriba, arriba, arriba!", set: {pampa: {gesto: festejo, cara: risa}, tilo: {cara: risa}}}
+  - {espera: 1.8, sfx: brillo, set: {carpa: {s: 1.12, dur: 1.4}, manta: {op: 0, dur: .2}}}
+  - {de: narrador, di: "Con dos sábanas, tres sillas y muchas risas, hicieron algo que no estaba en ninguna lista.", set: {mundo: {cx: 0, cy: 0, z: 1.0, dur: 2}}, pausa: .4}
+
+- fondo: casa
+  hora: gris
+  musica: magica
+  ambiente: lluvia
+  inicio:
+    mundo: {cx: 0, cy: 0, z: 1.0, lluvia: 1}
+    carpa: {x: 0, y: 385, s: 1.12}
+    manta: {x: 0, y: 455}
+    pampa: {x: 0, y: 375, cara: risa, s: .92}
+    tilo: {x: -270, y: 385, cara: risa, s: .92}
+    chispa: {x: 290, y: 200, cara: feliz, s: .95}
+    canasta: {x: 150, y: 455, frente: 1, s: .9}
+    tambor: {x: -150, y: 470, frente: 1, s: .8, op: 0}
+  pasos:
+  - {de: tilo, di: "¡Una carpa de picnic!", antes: .3, sfx: brillo, set: {tilo: {gesto: festejo}, mundo: {z: 1.15, cy: 40, dur: 2}}}
+  - {de: pampa, di: "Y adentro de la carpa se puede jugar a algo. Cerramos los ojos, y adivinamos qué suena.", set: {tilo: {gesto: reposo}, pampa: {cara: feliz, gesto: explicar}}}
+  - {de: pampa, di: "Tú también. Escucha bien.", set: {pampa: {cara: calma, gesto: reposo}, tilo: {cara: calma}, chispa: {cara: calma}}, pausa: .5}
+  - {espera: .35, sfx: gota}
+  - {espera: .35, sfx: gota}
+  - {espera: .6, sfx: gota}
+  - {de: pampa, di: "¿Qué era?"}
+  - {adivina: 3.7}
+  - {de: tilo, di: "¡Una gotita!", set: {tilo: {cara: risa, gesto: festejo}}}
+  - {de: chispa, di: "¡Otra, otra! Escucha.", set: {tilo: {cara: calma, gesto: reposo}}, pausa: .4}
+  - {espera: 1.5, sfx: rana}
+  - {de: chispa, di: "¿Quién hace así?"}
+  - {adivina: 3.7}
+  - {de: pampa, di: "¡Una rana! Está feliz con la lluvia.", set: {pampa: {cara: risa}}}
+  - {de: tilo, di: "La última. Esta es muy difícil.", set: {pampa: {cara: calma}}, pausa: .4}
+  - {espera: 1.5, sfx: trueno, set: {mundo: {sacude: .3, dur: .1}}}
+  - {de: tilo, di: "¿Y eso?", set: {mundo: {sacude: 0, dur: .2}}}
+  - {adivina: 3.7}
+  - {de: chispa, di: "¡Un trueno!", set: {chispa: {cara: sorpresa, gesto: festejo}}}
+  - {de: tilo, di: "No. Era mi panza. ¿Ya son las cuatro?", set: {tilo: {cara: normal, gesto: panza}, mundo: {cx: -170, cy: 70, z: 1.45, dur: .8}, pampa: {cara: sorpresa}}, pausa: .5}
+  - {de: pampa, di: "¡Claro que sí, Tilo! En este plan, ya son las cuatro.", set: {pampa: {cara: risa, gesto: festejo}, chispa: {cara: risa}, tilo: {cara: risa, gesto: festejo}, mundo: {cx: 0, cy: 30, z: 1.12, dur: .8}}, pausa: .5}
+  - {de: pampa, di: "Una fruta para Tilo. Una fruta para Chispa. Y una fruta para mí.", set: {pampa: {cara: feliz, gesto: explicar}, tilo: {cara: feliz, gesto: reposo}, chispa: {cara: feliz, gesto: reposo}, mundo: {cx: 60, cy: 90, z: 1.4, dur: .9}}}
+  - {de: pampa, di: "Y tú, ¿qué fruta elegirías?", set: {pampa: {gesto: senalar}, mundo: {cx: 0, cy: 30, z: 1.15, dur: .8}}}
+  - {adivina: 3.8}
+  - {de: tilo, di: "Con lluvia, sabe más rica.", set: {tilo: {cara: calma, gesto: panza}}, pausa: .6}
+  - {de: chispa, di: "¡Inventé un canto! Yo digo, y tú repites. Plin, plin, plan. ¡Se mojó mi plan!", sfx: tambor, set: {tambor: {op: 1, dur: .3}, chispa: {cara: risa, gesto: festejo}, mundo: {cx: 0, cy: 30, z: 1.12, dur: .8}}, pausa: .3}
+  - {espera: 2.6, sfx: tambor, set: {tilo: {salto: .5, cara: risa}, pampa: {salto: .5, cara: risa}}}
+  - {de: chispa, di: "Plon, plon, plon. ¡Busco otra opción!", sfx: tambor, pausa: .3}
+  - {espera: 2.6, sfx: tambor}
+  - {de: pampa, di: "¡Ahora todos juntos! Plin, plin, plan. ¡Se mojó mi plan! Plon, plon, plon. ¡Busco otra opción!", sfx: tambor, set: {pampa: {gesto: festejo, salto: .8}, tilo: {gesto: festejo, salto: .8}}, pausa: .3}
+  - {espera: 1.4, sfx: tambor, set: {pampa: {salto: 0}, tilo: {salto: 0}}, brillos: pampa}
+
+- fondo: pradera
+  hora: dia
+  musica: alegre
+  inicio:
+    mundo: {cx: 0, cy: -40, z: 1.0, arcoiris: 0}
+    pampa: {x: 60, y: 360, cara: feliz}
+    tilo: {x: -370, y: 360, cara: sorpresa}
+    chispa: {x: 440, y: 100, cara: feliz}
+    charco: {x: -155, y: 470, s: 1.9}
+    rana: {x: 640, y: 400, s: .9}
+  pasos:
+  - {de: narrador, di: "Un rato después, la lluvia se fue a visitar otro valle. Y dejó un regalo.", antes: .3, sfx: brillo, set: {mundo: {arcoiris: 1, cy: -90, dur: 3}}}
+  - {de: tilo, di: "¡Miren cuántos charcos!", set: {tilo: {cara: risa, gesto: festejo}, mundo: {cx: -60, cy: 40, z: 1.12, dur: .8}}}
+  - {de: chispa, di: "Pampa, ¿los charcos están en tu lista?", set: {chispa: {cara: normal}}}
+  - {de: pampa, di: "Mmm. No. Pero ahora sí. ¡Plan C! ¡Saltar!", set: {pampa: {cara: risa, gesto: festejo}}}
+  - {espera: 2.6, sfx: pisoton, set: {tilo: {x: -350, y: 440, salto: 1.3}, pampa: {x: 40, y: 440, salto: 1.3}, chispa: {vueltas: 1, dur: 1, cara: risa, gesto: festejo}}, brillos: tilo}
+  - {de: narrador, di: "Ese día, el plan de Pampa se mojó de punta a punta. Y Pampa descubrió que un plan se puede cambiar, como se cambia un par de medias mojadas.", set: {tilo: {salto: 0, gesto: reposo, cara: feliz}, pampa: {salto: 0, gesto: reposo, cara: feliz}, chispa: {gesto: reposo, cara: feliz}, mundo: {cx: 0, cy: -10, z: 1.0, dur: 5}}}
+  - {de: pampa, di: "Y a ti, ¿alguna vez se te mojó un plan? ¿Qué hiciste después? Cuéntaselo a alguien en casa.", set: {pampa: {gesto: explicar}, mundo: {cx: -40, cy: 90, z: 1.5, dur: .9}}, pausa: .7}
+
+- {tipo: final, fondo: pradera, hora: dia, texto: "¡Hasta la próxima!"}
+
+miniatura:
+  fondo: pradera
+  hora: gris
+  texto: "¡Mi plan!"
+  lluvia: 1
+  tx: 960
+  ty: 165
+  objetos:
+    nube: {x: 0, y: -185, s: 1.45}
+  personajes:
+    tilo: {x: -590, y: 490, s: 1.3, cara: sorpresa, gesto: festejo}
+    chispa: {x: 590, y: 400, s: 1.4, cara: sorpresa}
+    pampa: {x: 0, y: 500, s: 1.5, cara: triste, gesto: panza}
+
+youtube:
+  titulo: "El plan de Pampa se moja 🌧️ Cuento sobre la frustración | El Valle de Tilo"
+  etiquetas: [cuentos infantiles, frustración para niños, enojo niños, emociones para niños, dibujos animados en español, preescolar, El Valle de Tilo]
+  descripcion: |
+    Pampa preparó el picnic perfecto. Tiene una manta, una canasta, un sol... y una nube que no estaba en su lista. ¿Qué hacemos cuando un plan no sale como queríamos?
+
+    🌧️ Para familias: hacemos juntos tres "pisotones de trueno" para sacar el enojo, jugamos a adivinar sonidos y armamos un plan B.
+
+    Edad sugerida: 3 a 6 años.
+    Personajes, historia, animación y música originales. Voces generadas con Kokoro-82M (Apache 2.0).

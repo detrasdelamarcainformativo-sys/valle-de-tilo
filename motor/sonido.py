@@ -65,6 +65,24 @@ def sfx(n):
         b=np.zeros(int(1.6*SR)); [mete(b,marimba(m,.4),i*.11,.18) for i,m in enumerate((72,76,79,84,79,76,72,76,79,84,79,76))]; return b
     if n=='farol':
         b=np.zeros(int(2.4*SR)); [mete(b,caja(m,2.2),i*.05,.2) for i,m in enumerate((72,79,88))]; return b
+    if n=='gota':
+        t=T(.16); return .34*np.sin(2*np.pi*(900*t+5200*t*t))*np.exp(-t*30)
+    if n=='trueno':
+        t=T(2.2); return ruido(2.2,45,260,7)*np.exp(-t*2.1)*np.minimum(1,t*40)*.55
+    if n=='pisoton':
+        t=T(.5); return .75*np.sin(2*np.pi*(95*t-60*t*t))*np.exp(-t*11)+ruido(.5,80,500,9)*np.exp(-t*20)*.3
+    if n=='rana':
+        b=np.zeros(int(1.3*SR))
+        for i in range(2): t=T(.42); mete(b,.3*np.sign(np.sin(2*np.pi*(150+60*t)*t))*np.sin(2*np.pi*620*t)*(np.sin(2*np.pi*34*t)>-.2)*np.sin(np.pi*t/.42)**.6,i*.62)
+        return np.convolve(b,np.ones(9)/9,'same')
+    if n=='tambor':
+        b=np.zeros(int(1.6*SR)); t=T(.4); x=.6*np.sin(2*np.pi*(150*t-50*t*t))*np.exp(-t*13); [mete(b,x,q) for q in(0,.3,.6,.75,.9)]; return b
+    if n=='pensar':
+        b=np.zeros(int(3.2*SR)); [mete(b,marimba(m,.5),i*.5,.13) for i,m in enumerate((72,76,74,77,76,79))]; return b
+    if n=='pasos':
+        b=np.zeros(int(1.4*SR)); t=T(.16); x=.4*np.sin(2*np.pi*(120*t-90*t*t))*np.exp(-t*30); [mete(b,x,i*.28) for i in range(5)]; return b
+    if n=='lluvia':
+        return ruido(4.,1400,9000,21)*.028+ruido(4.,300,1200,22)*.012
     if n=='grillos':
         t=T(4.); return .022*np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*27*t)>0)*(np.sin(2*np.pi*1.1*t)>.25)
     raise KeyError(n)
