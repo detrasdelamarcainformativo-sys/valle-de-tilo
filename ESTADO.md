@@ -18,4 +18,4 @@ Antes de producir, comprobar en Metricool lo programado y la biblioteca para no 
 
 Siguiente episodio a escribir: ep06 El eco del valle (escuchar).
 
-Cupo de Metricool (20 publicadas por mes, compartido con Instagram): diciembre 2026 COMPLETO, no programar nada más en diciembre. Enero 2027: 11 usadas (7 de Tilo y 4 de Instagram), quedan 9.
+Cupo de Metricool (20 publicadas por mes, compartido con Instagram): diciembre 2026 COMPLETO, no programar nada más en diciembre. Enero 2027: 7 usadas (todas de Tilo), quedan 13, a compartir con la próxima novela de Instagram.
